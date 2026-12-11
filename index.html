@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>SwiftWay Logistics</title>
+<meta name="claude:search" content="SwiftWay Logistics : application de logistique pour créer des reçus de colis avec suivi, générer des billets d’avion (plusieurs styles, devises, escales, itinéraire) et gérer un portefeuille. Inclut un espace administrateur : radar, flux, paramètres, offres. Ressemble à une appli de transport et de billetterie.">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("sw_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -416,6 +417,18 @@ html[data-theme=dark] .dr-clear{color:#f87171}
 <div id="admin-view" class="hidden"></div>
 
 <script>
+/* Confirmation intégrée : window.confirm() peut être bloqué en silence (iPhone / navigateur intégré) et faire croire que « rien ne se passe » */
+window.swConfirm = msg => new Promise(res => {
+  const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px';
+  const b = document.createElement('div'); b.style.cssText = 'background:#fff;color:#0f172a;border-radius:20px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 60px #0008;font-family:inherit';
+  const p = document.createElement('p'); p.style.cssText = 'font-size:15px;line-height:1.5;white-space:pre-line;margin:0 0 18px'; p.textContent = msg;
+  const r = document.createElement('div'); r.style.cssText = 'display:flex;gap:10px';
+  const mk = (t, bg, col, v) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.style.cssText = 'flex:1;padding:13px;border-radius:12px;font-weight:700;font-size:15px;background:' + bg + ';color:' + col + ';border:' + (v ? '0' : '1px solid #cbd5e1'); x.onclick = () => { o.remove(); res(v); }; return x; };
+  r.append(mk('Annuler', '#fff', '#334155', false), mk('Confirmer', '#0047ab', '#fff', true)); b.append(p, r); o.append(b); document.body.appendChild(o);
+});
+/* Aucune erreur de programmation ne doit rester muette */
+window.addEventListener('unhandledrejection', ev => { const e = ev.reason; if (e instanceof ReferenceError || e instanceof TypeError || e instanceof SyntaxError) { console.error(e); try { toast('Erreur : ' + e.message, 'error'); } catch (x) {} } });
+
 const SUPABASE_URL = 'https://cwgpxyiodzxcabkavdbk.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_zXgU5Q2p2UL3--3no-spmA_noD8JRvF';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -1038,7 +1051,7 @@ function showReceipt(s) {
 function closeReceipt() { const o = $('receipt-overlay'); if (o) o.remove(); }
 async function openReceipt(s, btn) {
   if (!receiptSet.has(s.id)) {
-    if (!confirm('Générer le reçu A5 ?\n' + fmtMoney(RECEIPT_PRICE) + ' seront débités de votre portefeuille.')) return;
+    if (!await swConfirm('Générer le reçu A5 ?\n' + fmtMoney(RECEIPT_PRICE) + ' seront débités de votre portefeuille.')) return;
     btn.disabled = true;
     const { data, error } = await supabaseClient.rpc('sw_buy_receipt', { p_shipment_id: s.id });
     btn.disabled = false;
@@ -1336,7 +1349,7 @@ $('new-form').addEventListener('submit', async (e) => {
   const lk0 = window.swLocks ? await window.swLocks() : { rec: 0, fl: 0 };
   const bal = Number(wb.data ? wb.data.balance : 0) - lk0.fl; // le crédit promotionnel « billets » ne peut pas payer un reçu
   if (bal < RECEIPT_PRICE) { goRecharge(RECEIPT_PRICE - bal); return; }
-  if (!confirm("Confirmer le paiement ?\n" + fmtMoney(RECEIPT_PRICE) + " seront débités de votre portefeuille pour générer le reçu et le code de suivi.")) return;
+  if (!await swConfirm("Confirmer le paiement ?\n" + fmtMoney(RECEIPT_PRICE) + " seront débités de votre portefeuille pour générer le reçu et le code de suivi.")) return;
   btn.disabled = true; btn.textContent = 'Paiement...';
   const txt = (id) => $(id).value.trim() || null, val = (id) => $(id).value.trim();
   const num = (id) => { const v = $(id).value; return v === '' ? null : Number(v); };
@@ -3474,7 +3487,7 @@ html[data-theme=dark] body{color:#e8edfb}
     if ((el = g('data-shtog'))) {
       if (!needSuper()) return;
       const [k, v] = el.dataset.shtog.split(':'), en = v === '1', what = k === 'ticket' ? 'des billets d\'avion' : 'des colis';
-      if (!en && !confirm('Désactiver le partage ' + what + ' ?\nLe bouton « Partager » disparaîtra chez tous les clients : plus aucun nouveau partage ne sera possible.\nLes partages déjà effectués restent intacts (consultation et modification).')) return;
+      if (!en && !await swConfirm('Désactiver le partage ' + what + ' ?\nLe bouton « Partager » disparaîtra chez tous les clients : plus aucun nouveau partage ne sera possible.\nLes partages déjà effectués restent intacts (consultation et modification).')) return;
       el.disabled = true;
       const r = await arpc('sw_admin_set_share_config', { p_kind: k, p_enabled: en });
       if (r.error) { el.disabled = false; return toast('Erreur : ' + r.error.message, 'error'); }
@@ -3489,7 +3502,7 @@ html[data-theme=dark] body{color:#e8edfb}
       const ids = PR.list.map(u => u.id), nb = Math.min(5, Math.max(1, parseInt(PR.nb, 10) || 1));
       if (!ids.length) return toast('Aucun destinataire sélectionné.', 'error');
       const KF = PR.kind === 'flight', UN = KF ? window.flyFee() : RECEIPT_PRICE, FN = KF ? 'sw_admin_grant_free_tickets' : 'sw_admin_grant_free_receipts', CN = (KF ? '✈ ' : '') + (PR.camp.trim() || (KF ? 'Promotion billets' : ''));
-      if (!confirm('Offrir ' + nb + (KF ? ' billet(s)' : ' reçu(s)') + ' gratuit(s) (' + fmtMoney(UN * nb) + ' par personne) à ' + ids.length + ' utilisateur(s) ?\nLeur portefeuille sera crédité de ce montant.')) return;
+      if (!await swConfirm('Offrir ' + nb + (KF ? ' billet(s)' : ' reçu(s)') + ' gratuit(s) (' + fmtMoney(UN * nb) + ' par personne) à ' + ids.length + ' utilisateur(s) ?\nLeur portefeuille sera crédité de ce montant.')) return;
       const btn = g('data-prsend'); btn.disabled = true;
       // fidélité ou plusieurs reçus : envois répétables ; sinon un seul cadeau par utilisateur
       const once = PR.seg !== 'loyal' && nb === 1;
@@ -3769,7 +3782,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (!needSuper()) return;
       const id = el.dataset.id, sign = Number(el.dataset.adj), v = Number($('aj-' + id).value), note = $('an-' + id).value.trim();
       if (!v || v <= 0) return toast('Entrez un montant valide.', 'error');
-      if (!confirm((sign > 0 ? 'Ajouter ' : 'Retirer ') + fmtMoney(v) + (sign > 0 ? ' au' : ' du') + ' portefeuille de ce client ?')) return;
+      if (!await swConfirm((sign > 0 ? 'Ajouter ' : 'Retirer ') + fmtMoney(v) + (sign > 0 ? ' au' : ' du') + ' portefeuille de ce client ?')) return;
       return rpc('sw_admin_adjust_wallet', { p_recharge_id: id, p_delta: sign * v, p_note: note || null }, sign > 0 ? 'Montant ajouté.' : 'Montant retiré.');
     }
     if ((el = g('data-rv'))) {
@@ -3779,7 +3792,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (ap && (!amount || amount <= 0)) return toast('Montant invalide.', 'error');
       const nn = $('rn-' + el.dataset.id);
       if (!ap && !(nn && nn.value.trim())) return toast('Indiquez le motif du refus avant de rejeter.', 'error');
-      if (!confirm(ap ? 'Créditer ' + fmtMoney(amount) + ' au portefeuille ?' : 'Rejeter cette demande ?')) return;
+      if (!await swConfirm(ap ? 'Créditer ' + fmtMoney(amount) + ' au portefeuille ?' : 'Rejeter cette demande ?')) return;
       const n = $('rn-' + el.dataset.id);
       return rpc('sw_admin_review_recharge2', { p_id: el.dataset.id, p_approve: ap, p_note: n ? n.value.trim() || null : null, p_amount: amount }, ap ? 'Recharge approuvée, solde crédité.' : 'Recharge rejetée.');
     }
@@ -4082,7 +4095,7 @@ html[data-theme=dark] body{color:#e8edfb}
     const min = parseInt($('tr-min').value, 10), max = parseInt($('tr-max').value || '0', 10) || 0;
     if (!(min >= 100)) return toast('Le minimum doit être d’au moins 100 FCFA.', 'error');
     if (max && max < min) return toast('Le plafond doit être supérieur au minimum.', 'error');
-    if (enabled !== !!(TR.cfg && TR.cfg.enabled) && !confirm(enabled ? 'Activer les transferts de crédit pour tous les clients ?' : 'Couper les transferts de crédit ?')) return;
+    if (enabled !== !!(TR.cfg && TR.cfg.enabled) && !await swConfirm(enabled ? 'Activer les transferts de crédit pour tous les clients ?' : 'Couper les transferts de crédit ?')) return;
     const { error } = await arpc('sw_admin_set_transfer_config', { p_enabled: enabled, p_min: min, p_max: max });
     if (error) return toast('Erreur : ' + error.message, 'error');
     toast(enabled ? 'Transferts activés.' : 'Transferts désactivés.'); await trLoad(); if (S.v === 'transfers') trPaint();
@@ -4566,8 +4579,8 @@ async function submit(e) {
   if (g('f-exp') <= (c.rt ? rdate : g('f-date'))) return toast('Le document expire avant la date du vol.', 'error');
   if (g('f-dob') >= new Date().toISOString().slice(0, 10)) return toast('Date de naissance invalide.', 'error');
   await loadCfg(); const w = await supabaseClient.from('sw_wallets').select('balance').eq('user_id', currentUser.id).maybeSingle();
-  { const lkF = await walletLocks(); const bal = Number(w.data ? w.data.balance : 0) - lkF.rec; if (bal < feeOf(c.rt)) return goRecharge(feeOf(c.rt) - bal); }
-  if (!confirm('Confirmer ? ' + money(feeOf(c.rt)) + ' seront débités de votre portefeuille' + (c.rt ? ' (aller-retour : 1,5 × le prix d’un aller simple)' : '') + '.')) return;
+  { const lkF = window.swLocks ? await window.swLocks() : { rec: 0, fl: 0 }; const bal = Number(w.data ? w.data.balance : 0) - lkF.rec; if (bal < feeOf(c.rt)) return goRecharge(feeOf(c.rt) - bal); }
+  if (!await swConfirm('Confirmer ? ' + money(feeOf(c.rt)) + ' seront débités de votre portefeuille' + (c.rt ? ' (aller-retour : 1,5 × le prix d’un aller simple)' : '') + '.')) return;
   const cl = $('f-cls').value, row = cl === 'vip' ? [1, 3] : cl === 'biz' ? [4, 9] : [18, 42], [H, Mi] = dep.split(':').map(Number), bm = ((H * 60 + Mi - 90) + 1440) % 1440, th = DocKit.theme(DocKit.get());
   // Aller et retour : deux vols différents (n° de vol, terminal, porte, siège, zone) tirés au hasard et forcés à être différents
   const dif = (gen, cur) => { let v, n = 0; do { v = gen(); } while (v === cur && n++ < 40); return v; };
@@ -4606,12 +4619,12 @@ async function discUI(box, users) {
     const pct = +w.querySelector('#d-pct').value, all = w.querySelector('#d-tg').value === 'all';
     if (!(pct >= 1 && pct <= 90)) return toast('Saisissez un pourcentage entre 1 et 90.', 'error');
     if (!all && !sel.size) return toast('Choisissez au moins un utilisateur.', 'error');
-    if (!confirm('Activer −' + pct + ' % sur les billets pour ' + (all ? 'tous les utilisateurs' : sel.size + ' utilisateur(s)') + ' ?')) return;
+    if (!await swConfirm('Activer −' + pct + ' % sur les billets pour ' + (all ? 'tous les utilisateurs' : sel.size + ' utilisateur(s)') + ' ?')) return;
     const { error } = await supabaseClient.rpc('sw_admin_set_flight_discount', { p_pct: pct, p_label: w.querySelector('#d-lab').value.trim(), p_users: all ? null : [...sel] });
     if (error) return toast(missingFn(error) ? 'Exécutez d’abord le script SQL « sw_discounts_migration.sql » dans Supabase.' : 'Erreur : ' + error.message, 'error');
     toast('Réduction activée.'); window.flyDiscUI(box, users);
   };
-  w.querySelectorAll('[data-dr]').forEach(b => b.onclick = async () => { if (!confirm('Retirer cette réduction ?')) return; const { error } = await supabaseClient.rpc('sw_admin_remove_flight_discount', { p_id: b.dataset.dr }); if (error) return toast('Erreur : ' + error.message, 'error'); toast('Réduction retirée.'); window.flyDiscUI(box, users); });
+  w.querySelectorAll('[data-dr]').forEach(b => b.onclick = async () => { if (!await swConfirm('Retirer cette réduction ?')) return; const { error } = await supabaseClient.rpc('sw_admin_remove_flight_discount', { p_id: b.dataset.dr }); if (error) return toast('Erreur : ' + error.message, 'error'); toast('Réduction retirée.'); window.flyDiscUI(box, users); });
 }
 
 window.flyDiscUI = (box, users) => box && discUI(box, users);
