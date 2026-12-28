@@ -8,10 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>SwiftWay Logistics</title>
-<meta name="claude:search" content="SwiftWay Logistics : application de logistique pour créer des reçus de colis avec suivi, générer des billets d’avion (plusieurs styles, devises, escales, itinéraire) et gérer un portefeuille. Inclut un espace administrateur : radar, flux, paramètres, offres. Ressemble à une appli de transport et de billetterie.">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("sw_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1312,7 +1311,7 @@ async function loadShipments(openId) {
     try { await navigator.clipboard.writeText(u); toast('Lien de suivi copié.'); } catch (e) { prompt('Copiez ce lien :', u); }
   }));
   box.querySelectorAll('.cancel-btn').forEach(b => b.addEventListener('click', async () => {
-    if (!confirm("Envoyer une demande d'annulation à l'administrateur ?\nAucun remboursement du reçu n'est prévu.")) return;
+    if (!await swConfirm("Envoyer une demande d'annulation à l'administrateur ?\nAucun remboursement du reçu n'est prévu.")) return;
     const reason = prompt('Motif (facultatif) :') || '';
     const { error: er } = await supabaseClient.rpc('sw_request_cancel', { p_id: b.dataset.id, p_reason: reason.trim() || null });
     if (er) { toast('Erreur : ' + er.message, 'error'); return; }
@@ -1320,7 +1319,7 @@ async function loadShipments(openId) {
   }));
   box.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', async () => {
     const s = SH[b.dataset.id];
-    if (!confirm('Supprimer définitivement ' + s.tracking_code + ' ?\nAucun remboursement : les frais de reçu déjà débités restent acquis.')) return;
+    if (!await swConfirm('Supprimer définitivement ' + s.tracking_code + ' ?\nAucun remboursement : les frais de reçu déjà débités restent acquis.')) return;
     const { data: del, error: er } = await supabaseClient.from('sw_shipments').delete().eq('id', s.id).select();
     if (er || !del || !del.length) { toast('Suppression impossible' + (er ? ' : ' + er.message : '.'), 'error'); return; }
     toast('Expédition supprimée.'); loadShipments();
@@ -1432,9 +1431,29 @@ function goRecharge(missing) {
   if (missing > 0) dShow('Il vous manque ' + fmtMoney(missing) + ". Rechargez votre portefeuille ci-dessous ; vos informations saisies sont conservées.");
 }
 async function openProof(path) {
-  const { data, error } = await supabaseClient.storage.from('sw-proofs').createSignedUrl(path, 300);
-  if (error) { toast('Capture introuvable : ' + error.message, 'error'); return; }
-  window.open(data.signedUrl, '_blank');
+  // Visionneuse intégrée : window.open() appelé après un chargement asynchrone est bloqué par Safari / les navigateurs mobiles
+  const old = document.getElementById('proof-overlay'); if (old) old.remove();
+  const o = document.createElement('div'); o.id = 'proof-overlay';
+  o.style.cssText = 'position:fixed;inset:0;z-index:99998;background:#000d;display:flex;flex-direction:column;padding:12px;gap:10px';
+  o.innerHTML = '<div style="display:flex;gap:8px;justify-content:flex-end;align-items:center"><span style="flex:1;color:#cbd5e1;font-size:12px">Capture de paiement · touchez l\'image pour zoomer</span><a id="pf-open" target="_blank" rel="noopener" style="display:none;background:#fff;color:#0047ab;font-weight:700;border-radius:12px;padding:10px 14px;font-size:13px">Ouvrir à part</a><button id="pf-x" type="button" style="background:#fff;color:#111;font-weight:700;border-radius:12px;padding:10px 14px;font-size:13px">Fermer ✕</button></div><div id="pf-body" style="flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:10px">Chargement de la capture…</div>';
+  document.body.appendChild(o);
+  const close = () => o.remove(); o.querySelector('#pf-x').onclick = close;
+  const body = o.querySelector('#pf-body');
+  try {
+    const { data, error } = await supabaseClient.storage.from('sw-proofs').createSignedUrl(path, 600);
+    if (error || !data || !data.signedUrl) {
+      const m = (error && error.message) || 'fichier absent';
+      body.innerHTML = 'Capture introuvable : ' + String(m).replace(/</g, '&lt;') + '<br><small style="opacity:.75">Si le fichier existe, exécutez « sw_correctif_captures.sql » (droits de lecture des administrateurs).</small>';
+      toast('Capture introuvable : ' + m, 'error'); return;
+    }
+    const img = new Image(); img.alt = 'Capture de paiement';
+    img.style.cssText = 'max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in';
+    let zoom = false; img.onclick = () => { zoom = !zoom; img.style.cssText = zoom ? 'max-width:none;max-height:none;width:auto;border-radius:10px;background:#fff;cursor:zoom-out' : 'max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in'; body.style.alignItems = zoom ? 'flex-start' : 'center'; body.style.justifyContent = zoom ? 'flex-start' : 'center'; };
+    img.onload = () => { body.textContent = ''; body.appendChild(img); };
+    img.onerror = () => { body.textContent = 'Impossible d\'afficher cette image. Utilisez « Ouvrir à part ».'; };
+    const lk = o.querySelector('#pf-open'); lk.href = data.signedUrl; lk.style.display = 'inline-block';
+    img.src = data.signedUrl;
+  } catch (e) { body.textContent = 'Erreur : ' + (e.message || e); }
 }
 let WR = {};
 async function loadWallet() {
@@ -3457,14 +3476,14 @@ html[data-theme=dark] body{color:#e8edfb}
     if ((el = g('data-shdel'))) {
       if (!needSuper()) return;
       const s = S.ship.find(x => x.id === el.dataset.shdel); if (!s) return;
-      if (!confirm('Supprimer définitivement le colis ' + fmtCode(s.tracking_code) + ' ?\nCette action est irréversible (aucun remboursement du reçu).')) return;
+      if (!await swConfirm('Supprimer définitivement le colis ' + fmtCode(s.tracking_code) + ' ?\nCette action est irréversible (aucun remboursement du reçu).')) return;
       return delShipments([s.id]);
     }
     if (g('data-shbulk')) {
       if (!needSuper()) return;
       const ids = (S.fxClean || []).slice();
       if (!ids.length) return;
-      if (!confirm('Supprimer définitivement ' + ids.length + ' colis ancien(s) de plus de 30 jours ?\nCette action est irréversible.')) return;
+      if (!await swConfirm('Supprimer définitivement ' + ids.length + ' colis ancien(s) de plus de 30 jours ?\nCette action est irréversible.')) return;
       if (prompt('Confirmation de sécurité : tapez SUPPRIMER (en majuscules) pour supprimer ' + ids.length + ' colis.') !== 'SUPPRIMER') return toast('Suppression annulée.');
       return delShipments(ids);
     }
@@ -3568,7 +3587,7 @@ html[data-theme=dark] body{color:#e8edfb}
     if ((el = g('data-spdel'))) {
       if (!needSuper()) return;
       const c = (S.sup || []).find(x => x.id === el.dataset.spdel);
-      if (!confirm('Retirer ce contact ?' + (c ? '\n' + c.value : ''))) return;
+      if (!await swConfirm('Retirer ce contact ?' + (c ? '\n' + c.value : ''))) return;
       const { error } = await dbw('sw_support_contacts', 'delete', el.dataset.spdel);
       if (error) return toast('Erreur : ' + error.message, 'error');
       logAct('support_del', c ? c.value : ''); SUPPORT = null;
@@ -3578,7 +3597,7 @@ html[data-theme=dark] body{color:#e8edfb}
     if ((el = g('data-pwreset'))) {
       if (!need('acct')) return;
       const r = (S.pwr || []).find(x => x.id === el.dataset.pwreset); if (!r || !r.user_id) return;
-      if (!confirm('Créer un nouveau mot de passe pour ' + (r.email || r.identifier) + ' ?\nL\'ancien mot de passe ne fonctionnera plus.')) return;
+      if (!await swConfirm('Créer un nouveau mot de passe pour ' + (r.email || r.identifier) + ' ?\nL\'ancien mot de passe ne fonctionnera plus.')) return;
       const pwd = genPwd();
       const { error } = await supabaseClient.rpc('sw_admin_reset_password', { p_request_id: r.id, p_new: pwd });
       if (error) return toast('Erreur : ' + error.message, 'error');
@@ -3588,7 +3607,7 @@ html[data-theme=dark] body{color:#e8edfb}
     }
     if ((el = g('data-pwdel'))) {
       if (!need('acct')) return;
-      if (!confirm('Ignorer cette demande ?')) return;
+      if (!await swConfirm('Ignorer cette demande ?')) return;
       const { error } = await supabaseClient.rpc('sw_admin_dismiss_pw_request', { p_id: el.dataset.pwdel });
       if (error) return toast('Erreur : ' + error.message, 'error');
       logAct('pw_dismiss', ''); await loadAll(); return pwV();
@@ -3630,7 +3649,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (!id) return toast('Choisissez un utilisateur.', 'error');
       const u = S.own[id] || {};
       if (isSupU(u) || u.role === 'admin') return toast('Compte non éligible.', 'error');
-      if (!confirm('Nommer ' + (u.email || 'cet utilisateur') + ' administrateur avec les permissions cochées ?')) return;
+      if (!await swConfirm('Nommer ' + (u.email || 'cet utilisateur') + ' administrateur avec les permissions cochées ?')) return;
       S.nm = null;
       return rpc('sw_admin_promote', { p_id: id, p_perms: readPerms('nm') }, 'Administrateur nommé.');
     }
@@ -3648,7 +3667,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (!needSuper()) return;
       const t = S.own[el.dataset.admdemote] || {};
       if (isSupU(t)) return toast('Le Super Admin Suprême ne peut pas être rétrogradé.', 'error');
-      if (!confirm('Rétrograder ' + (t.email || 'cet administrateur') + ' en simple utilisateur ?')) return;
+      if (!await swConfirm('Rétrograder ' + (t.email || 'cet administrateur') + ' en simple utilisateur ?')) return;
       S.adv = null; S.logs = [];
       return rpc('sw_admin_set_user', { p_id: el.dataset.admdemote, p_role: 'user', p_active: true }, 'Administrateur rétrogradé.');
     }
@@ -3661,7 +3680,7 @@ html[data-theme=dark] body{color:#e8edfb}
       const subject = $('dm-subject').value.trim(), body = $('dm-body').value.trim();
       if (!S.dmu || !S.own[S.dmu]) return toast('Choisissez un utilisateur.', 'error');
       if (!subject || !body) return toast('Remplissez le sujet et le message.', 'error');
-      if (!confirm('Envoyer ce message à ' + (S.own[S.dmu].email || 'cet utilisateur') + ' ?')) return;
+      if (!await swConfirm('Envoyer ce message à ' + (S.own[S.dmu].email || 'cet utilisateur') + ' ?')) return;
       const btn = g('data-dmsend'); btn.disabled = true;
       const { error } = await arpc('sw_admin_send_direct', { p_user: S.dmu, p_subject: subject, p_body: body });
       btn.disabled = false;
@@ -3676,7 +3695,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (f === 'range' && min === '' && max === '') return toast('Indiquez un solde minimum et/ou maximum.', 'error');
       const n = bcTargets(f, min, max).length;
       if (!n) return toast('Aucun destinataire ne correspond à ce filtre.', 'error');
-      if (!confirm('Envoyer cette annonce à ' + n + ' utilisateur(s) ?')) return;
+      if (!await swConfirm('Envoyer cette annonce à ' + n + ' utilisateur(s) ?')) return;
       const btn = g('data-bcsend'); btn.disabled = true;
       const { data, error } = await arpc('sw_admin_broadcast', { p_subject: subject, p_body: body, p_filter: f, p_min: min === '' ? null : Number(min), p_max: max === '' ? null : Number(max) });
       btn.disabled = false;
@@ -3687,7 +3706,7 @@ html[data-theme=dark] body{color:#e8edfb}
     if ((el = g('data-cxok')) || (el = g('data-cxno'))) {
       if (!need('cancel')) return;
       const ap = !!el.dataset.cxok, id = ap ? el.dataset.cxok : el.dataset.cxno, n = $('cn-' + id);
-      if (!confirm(ap ? 'Annuler ce colis ? Aucun remboursement du reçu.' : 'Rejeter cette demande ?')) return;
+      if (!await swConfirm(ap ? 'Annuler ce colis ? Aucun remboursement du reçu.' : 'Rejeter cette demande ?')) return;
       return rpc('sw_admin_review_cancel', { p_id: id, p_approve: ap, p_note: (n && n.value.trim()) || null }, ap ? 'Colis annulé.' : 'Demande rejetée.');
     }
     // ---- Boîte de réception : écrire directement au client sur WhatsApp ----
@@ -3724,16 +3743,16 @@ html[data-theme=dark] body{color:#e8edfb}
       if (!needSuper()) return;
       const both = el.dataset.both === '1', where = both ? ' chez moi ET chez le client' : ' chez moi seulement (le client garde son journal)';
       let ids;
-      if (el.dataset.rdel) { ids = [el.dataset.rdel]; if (!confirm('Supprimer cette demande' + where + ' ?')) return; }
-      else { ids = (S.rclr || []).slice(); if (!ids.length) return; if (!confirm('Supprimer ' + ids.length + ' demande(s) traitée(s)' + where + ' ?')) return; }
+      if (el.dataset.rdel) { ids = [el.dataset.rdel]; if (!await swConfirm('Supprimer cette demande' + where + ' ?')) return; }
+      else { ids = (S.rclr || []).slice(); if (!ids.length) return; if (!await swConfirm('Supprimer ' + ids.length + ' demande(s) traitée(s)' + where + ' ?')) return; }
       return delRecharges(ids, both);
     }
     if ((el = g('data-mdel')) || (el = g('data-mclear'))) {
       if (!needSuper()) return;
       const both = el.dataset.both === '1', where = both ? ' chez moi ET chez le client' : ' chez moi seulement (le client le garde)';
       let ids;
-      if (el.dataset.mdel) { ids = [el.dataset.mdel]; if (!confirm('Supprimer ce message' + where + ' ?')) return; }
-      else { ids = (S.mclr || []).slice(); if (!ids.length) return; if (!confirm('Supprimer ' + ids.length + ' message(s) résolu(s)' + where + ' ?')) return; }
+      if (el.dataset.mdel) { ids = [el.dataset.mdel]; if (!await swConfirm('Supprimer ce message' + where + ' ?')) return; }
+      else { ids = (S.mclr || []).slice(); if (!ids.length) return; if (!await swConfirm('Supprimer ' + ids.length + ' message(s) résolu(s)' + where + ' ?')) return; }
       return delMessages(ids, both);
     }
     if ((el = g('data-proof'))) { if (!need('rech')) return; logAct('proof_view', el.dataset.proof); return openProof(el.dataset.proof); }
@@ -3773,7 +3792,7 @@ html[data-theme=dark] body{color:#e8edfb}
     }
     if ((el = g('data-pndel'))) {
       if (!needSuper()) return;
-      if (!confirm('Supprimer ce numéro ?')) return;
+      if (!await swConfirm('Supprimer ce numéro ?')) return;
       const { error } = await dbw('sw_pay_numbers', 'delete', el.dataset.pndel);
       if (error) return toast('Erreur : ' + error.message, 'error');
       await loadAll(); return draw();
@@ -4027,7 +4046,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (!need('acct')) return;
       if (isSupU(u) || u.role === 'admin') return toast('Action non autorisée pour ce compte.', 'error');
       const next = u.is_active === false;
-      if (!confirm((next ? 'Réactiver' : 'Bloquer') + ' le compte ' + (u.email || '') + ' ?')) return;
+      if (!await swConfirm((next ? 'Réactiver' : 'Bloquer') + ' le compte ' + (u.email || '') + ' ?')) return;
       const ok = await rpc('sw_admin_set_active', { p_id: u.id, p_active: next }, next ? 'Compte réactivé.' : 'Compte bloqué.');
       if (ok && UPF.id) upfRender(); return;
     }
@@ -4035,7 +4054,7 @@ html[data-theme=dark] body{color:#e8edfb}
       if (!need('msg')) return;
       const subject = ($('upf-subj').value || '').trim(), body = ($('upf-body').value || '').trim();
       if (!subject || !body) return toast('Remplissez le sujet et le message.', 'error');
-      if (!confirm('Envoyer ce message à ' + (u.email || 'cet utilisateur') + ' ?')) return;
+      if (!await swConfirm('Envoyer ce message à ' + (u.email || 'cet utilisateur') + ' ?')) return;
       a.disabled = true;
       const { error } = await arpc('sw_admin_send_direct', { p_user: u.id, p_subject: subject, p_body: body });
       a.disabled = false;
@@ -4543,7 +4562,7 @@ function build() {
 const keyOf = r => r.id != null ? ['id', r.id] : ['pnr', r.pnr];
 const missingFn = e => e && /Could not find the function|PGRST202|schema cache/i.test((e.code || '') + ' ' + (e.message || ''));
 async function delMine(r) {
-  if (!confirm('Supprimer définitivement le billet ' + r.pnr + ' (' + r.route + ') ?\nAucun remboursement : les frais de génération restent acquis.')) return;
+  if (!await swConfirm('Supprimer définitivement le billet ' + r.pnr + ' (' + r.route + ') ?\nAucun remboursement : les frais de génération restent acquis.')) return;
   const [col, val] = keyOf(r);
   let q = await supabaseClient.from('sw_flight_tickets').delete().eq(col, val).eq('user_id', currentUser.id).select(col), n = Array.isArray(q.data) ? q.data.length : 0;
   if (q.error || !n) { const q2 = await supabaseClient.rpc('sw_user_delete_flights', { p_ids: [String(val)] }); n = Array.isArray(q2.data) ? q2.data.length : (Number(q2.data) || 0); if (q2.error || !n) return toast('Suppression impossible : exécutez le script SQL « sw_billets_migration.sql » dans Supabase.', 'error'); }
@@ -4669,11 +4688,11 @@ window.flyRadar = async (box, o) => {
     box.querySelectorAll('[data-fu]').forEach(b => b.onclick = () => { st.u = b.dataset.fu; paint(); });
     box.querySelectorAll('[data-vi]').forEach(b => b.onclick = () => showItin(toT(rows[b.dataset.vi])));
     box.querySelectorAll('[data-vv]').forEach(b => b.onclick = () => show(toT(rows[b.dataset.vv])));
-    box.querySelectorAll('[data-vd]').forEach(b => b.onclick = async () => { const r = rows[b.dataset.vd]; if (!confirm('Supprimer le billet ' + r.pnr + ' (' + r.route + ') de ' + em(r.user_id) + ' ?\nIl disparaît aussi chez l\'utilisateur.')) return; if (await delAdmin([r])) window.flyRadar(box, o); });
+    box.querySelectorAll('[data-vd]').forEach(b => b.onclick = async () => { const r = rows[b.dataset.vd]; if (!await swConfirm('Supprimer le billet ' + r.pnr + ' (' + r.route + ') de ' + em(r.user_id) + ' ?\nIl disparaît aussi chez l\'utilisateur.')) return; if (await delAdmin([r])) window.flyRadar(box, o); });
   };
   paint(); $('fr-q').oninput = e => { st.q = e.target.value; paint(); };
   box.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { if (b.dataset.fk === 'users') $('fr-users').scrollIntoView({ behavior: 'smooth' }); else { st.u = ''; st.q = ''; $('fr-q').value = ''; paint(); $('fr-list').scrollIntoView({ behavior: 'smooth' }); } });
-  const cl = $('fr-clean'); if (cl) cl.onclick = async () => { const old = data.filter(r => Date.now() - new Date(r.created_at).getTime() > 30 * 864e5); if (!old.length) return toast('Aucun billet de plus de 30 jours.'); if (!confirm('Supprimer définitivement ' + old.length + ' billet(s) de plus de 30 jours ?')) return; if (prompt('Confirmation : tapez SUPPRIMER pour effacer ' + old.length + ' billet(s).') !== 'SUPPRIMER') return toast('Suppression annulée.'); if (await delAdmin(old)) window.flyRadar(box, o); };
+  const cl = $('fr-clean'); if (cl) cl.onclick = async () => { const old = data.filter(r => Date.now() - new Date(r.created_at).getTime() > 30 * 864e5); if (!old.length) return toast('Aucun billet de plus de 30 jours.'); if (!await swConfirm('Supprimer définitivement ' + old.length + ' billet(s) de plus de 30 jours ?')) return; if (prompt('Confirmation : tapez SUPPRIMER pour effacer ' + old.length + ' billet(s).') !== 'SUPPRIMER') return toast('Suppression annulée.'); if (await delAdmin(old)) window.flyRadar(box, o); };
 };
 })();
 </script>
@@ -4987,7 +5006,7 @@ async function coShare(kind, id, title) {
     $('co-wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Lien de double contrôle SwiftWay Logistics (' + noun + ') : ' + url), '_blank');
     const sh = $('co-sh'); if (sh) sh.onclick = () => navigator.share({ title: 'SwiftWay Logistics', text: 'Lien de double contrôle (' + noun + ')', url }).catch(() => {});
     $('co-off').onclick = async () => {
-      if (!confirm('Désactiver ce lien ?\nLes personnes qui l’ont ouvert perdront immédiatement l’accès' + (kind === 'receipt' ? ' et le colis disparaîtra de leurs colis.' : '.'))) return;
+      if (!await swConfirm('Désactiver ce lien ?\nLes personnes qui l’ont ouvert perdront immédiatement l’accès' + (kind === 'receipt' ? ' et le colis disparaîtra de leurs colis.' : '.'))) return;
       const r = await supabaseClient.rpc('sw_dc_revoke', { p_kind: kind, p_id: String(id) });
       if (r.error) return toast(dcErr(r.error), 'error'); toast('Lien désactivé.'); st = { active: false }; paint();
     };
