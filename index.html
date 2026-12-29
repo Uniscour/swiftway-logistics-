@@ -244,6 +244,136 @@ html[data-theme=dark] .dr-clear{color:#f87171}
 
 .sx-foot.sx-one{grid-template-columns:1fr}
 </style>
+<style id="gd-css">
+/* ===== GUIDE UTILISATEUR (module autonome : #gd-ov, classes .gd-*) ===== */
+#gd-ov{--gd-bg:#f4f7ff;--gd-card:#fff;--gd-ink:#0f172a;--gd-mut:#64748b;--gd-line:#dbe6ff;--gd-blue:#0047AB;--gd-soft:#eaf1ff;--gd-scr:#f8fafc;position:fixed;inset:0;z-index:95;background:rgba(7,18,48,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:stretch;justify-content:center;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--gd-ink)}
+#gd-ov[hidden]{display:none}
+html[data-theme=dark] #gd-ov{--gd-bg:#0b1226;--gd-card:#121c3a;--gd-ink:#e8eefc;--gd-mut:#9fb0d6;--gd-line:#27375f;--gd-soft:#16224a;--gd-scr:#0e1730}
+.gd-win{width:min(680px,100%);background:var(--gd-bg);display:flex;flex-direction:column;min-height:0;box-shadow:0 30px 80px -20px rgba(0,20,80,.7)}
+@media(min-width:720px){#gd-ov{padding:22px}.gd-win{border-radius:28px;overflow:hidden}}
+.gd-top{flex:none;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:linear-gradient(135deg,#071d4d 0%,#0a3a9a 55%,#2a7bff 100%);color:#fff}
+.gd-top h2{flex:1;margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.2;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+.gd-top h2 small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}
+.gd-ib{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gd-ib[hidden]{display:none}
+.gd-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px 40px;min-height:0}
+.gd-hero{background:linear-gradient(135deg,#0a3a9a,#2a7bff);color:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 40px -20px rgba(0,71,171,.9)}
+.gd-hero b{display:block;font-size:19px;font-weight:800;margin-bottom:4px}
+.gd-hero p{margin:0;font-size:13px;opacity:.92;line-height:1.5}
+.gd-search{position:relative;margin:14px 0}
+.gd-search input{width:100%;box-sizing:border-box;border:1.5px solid var(--gd-line);background:var(--gd-card);color:var(--gd-ink);border-radius:16px;padding:13px 14px 13px 42px;font-size:16px;outline:none;font-family:inherit}
+.gd-search input:focus{border-color:#2a7bff;box-shadow:0 0 0 4px rgba(42,123,255,.16)}
+.gd-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:17px;pointer-events:none}
+.gd-cta{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;border:0;border-radius:18px;padding:14px;margin-bottom:14px;background:linear-gradient(135deg,#0047AB,#2a7bff);color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 14px 28px -12px rgba(0,71,171,.9)}
+.gd-cta b{display:block;font-size:14px}.gd-cta small{font-size:12px;opacity:.9}
+.gd-cta span{font-size:26px}
+.gd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:340px){.gd-grid{grid-template-columns:1fr}}
+.gd-cat{border:1px solid var(--gd-line);background:var(--gd-card);border-radius:18px;padding:14px 12px;text-align:left;cursor:pointer;font-family:inherit;color:var(--gd-ink);display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 22px -16px rgba(10,58,154,.5)}
+.gd-cat:active{transform:scale(.98)}
+.gd-cat span{font-size:27px;line-height:1}
+.gd-cat b{font-size:13.5px;line-height:1.25}
+.gd-cat small{font-size:11.5px;color:var(--gd-mut);line-height:1.35}
+.gd-h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gd-mut);margin:18px 2px 8px}
+.gd-list{display:flex;flex-direction:column;gap:8px}
+.gd-art{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;border:1px solid var(--gd-line);background:var(--gd-card);border-radius:16px;padding:12px;cursor:pointer;font-family:inherit;color:var(--gd-ink)}
+.gd-art>span{flex:none;width:40px;height:40px;border-radius:13px;background:var(--gd-soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.gd-art b{display:block;font-size:14px;line-height:1.3}
+.gd-art small{display:block;font-size:12px;color:var(--gd-mut);margin-top:2px;line-height:1.35}
+.gd-art em{margin-left:auto;font-style:normal;color:var(--gd-mut);font-size:18px}
+.gd-cr{font-size:12px;color:var(--gd-mut);margin:2px 2px 10px}
+.gd-intro{font-size:14px;line-height:1.55;margin:0 0 12px}
+.gd-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:13px;margin:4px 0 14px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0047AB,#2a7bff);cursor:pointer;font-family:inherit;box-shadow:0 12px 24px -12px rgba(0,71,171,.9)}
+.gd-step{background:var(--gd-card);border:1px solid var(--gd-line);border-radius:20px;padding:14px;margin-bottom:12px;position:relative}
+.gd-sh{display:flex;gap:10px;align-items:flex-start}
+.gd-n{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#0047AB,#2a7bff);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -6px rgba(0,71,171,.9)}
+.gd-sh b{font-size:15px;line-height:1.3;padding-top:4px;display:block}
+.gd-sp{font-size:13.5px;line-height:1.6;margin:8px 0 0;color:var(--gd-ink)}
+.gd-sp b,.gd-intro b,.gd-note b{display:inline;font-size:inherit;padding:0}
+.gd-note{border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.5;margin:0 0 10px;display:flex;gap:9px}
+.gd-note>span{flex:none}
+.gd-note.tip{background:#ecfdf3;color:#065f46;border:1px solid #a7f3d0}
+.gd-note.warn{background:#fff7e6;color:#92400e;border:1px solid #fde2a0}
+html[data-theme=dark] .gd-note.tip{background:#0d2a22;color:#8ff0c0;border-color:#14532d}
+html[data-theme=dark] .gd-note.warn{background:#2c2208;color:#fcd98a;border-color:#6b4a0a}
+.gd-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.gd-nav button{border:1px solid var(--gd-line);background:var(--gd-card);color:var(--gd-ink);border-radius:14px;padding:11px 10px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit;line-height:1.3}
+.gd-nav button small{display:block;font-weight:500;color:var(--gd-mut);font-size:11px;margin-bottom:2px}
+.gd-nav button:last-child{text-align:right}
+.gd-see{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gd-chip{border:1px solid var(--gd-line);background:var(--gd-soft);color:var(--gd-blue);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+html[data-theme=dark] .gd-chip{color:#9fc4ff}
+.gd-empty{text-align:center;color:var(--gd-mut);padding:30px 10px;font-size:14px}
+/* visite de bienvenue */
+.gd-dots{display:flex;gap:6px;justify-content:center;margin:2px 0 12px}
+.gd-dots i{width:8px;height:8px;border-radius:50%;background:var(--gd-line)}
+.gd-dots i.on{width:22px;border-radius:99px;background:#2a7bff}
+.gd-slide{text-align:center}
+.gd-slide .gd-big{font-size:46px;line-height:1;margin:6px 0 8px}
+.gd-slide h3{margin:0 0 6px;font-size:21px;font-weight:800;color:var(--gd-ink);background:none;-webkit-text-fill-color:currentColor}
+.gd-slide p{font-size:14px;line-height:1.55;color:var(--gd-mut);margin:0 0 6px}
+.gd-slide ul{text-align:left;list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gd-slide li{background:var(--gd-card);border:1px solid var(--gd-line);border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.4}
+.gd-foot{flex:none;padding:10px 14px max(14px,env(safe-area-inset-bottom));background:var(--gd-bg);border-top:1px solid var(--gd-line);display:grid;gap:8px}
+.gd-foot .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gd-b1{border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0047AB,#2a7bff);cursor:pointer;font-family:inherit;box-shadow:0 12px 24px -12px rgba(0,71,171,.9)}
+.gd-b2{border:1.5px solid var(--gd-line);border-radius:14px;padding:12px;font-size:13.5px;font-weight:700;color:var(--gd-ink);background:var(--gd-card);cursor:pointer;font-family:inherit}
+.gd-b3{border:0;background:none;color:var(--gd-mut);font-size:12.5px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px;font-family:inherit}
+/* schémas : maquettes de l'écran */
+.gd-fig{margin:12px 0 2px}
+.gd-ph{max-width:310px;margin:0 auto;border:3px solid #1e293b;border-radius:24px;background:var(--gd-scr);padding:9px;font-size:11px;color:#0f172a;overflow:hidden;box-shadow:0 16px 36px -22px rgba(0,20,80,.7)}
+html[data-theme=dark] .gd-ph{border-color:#3a4c7d;color:#e8eefc}
+.gd-hd{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#071d4d,#0a3a9a 55%,#2a7bff);color:#fff;border-radius:14px;padding:8px}
+.gd-lg{flex:none;width:24px;height:24px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.gd-hn{flex:1;font-weight:800;font-size:10.5px;line-height:1.15;min-width:0}
+.gd-hn small{display:block;font-weight:500;opacity:.8;font-size:8.5px}
+.gd-hb{display:flex;gap:4px;flex:none}
+.gd-pill{position:relative;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:3px 7px;font-size:9px;white-space:nowrap;background:rgba(255,255,255,.14);font-weight:700}
+.gd-box{position:relative;background:var(--gd-card);border:1px solid var(--gd-line);border-radius:13px;padding:9px;margin-top:7px}
+.gd-t{font-weight:800;font-size:11.5px;margin-bottom:3px}
+.gd-x{font-size:10px;color:var(--gd-mut);line-height:1.4}
+.gd-lbl{font-size:9px;font-weight:700;color:var(--gd-mut);margin:7px 0 2px}
+.gd-in{position:relative;border:1px solid var(--gd-line);border-radius:9px;background:var(--gd-soft);padding:6px 8px;font-size:10.5px;color:var(--gd-ink);min-height:15px}
+.gd-btn{position:relative;border-radius:11px;padding:8px 10px;text-align:center;font-weight:800;font-size:10.5px;margin-top:7px;line-height:1.25}
+.gd-btn.p{background:linear-gradient(135deg,#0047AB,#2a7bff);color:#fff}
+.gd-btn.o{border:1.5px solid #cfe0ff;background:#fff;color:#0a2a6b}
+.gd-btn.w{background:#fff8e6;border:1px solid #fde2a0;color:#b45309}
+.gd-btn.d{background:#fff1f1;border:1px solid #fbcaca;color:#dc2626}
+.gd-btn.g{background:#16a34a;color:#fff}
+.gd-btn.s{background:#25d366;color:#fff}
+.gd-row{display:flex;gap:6px;align-items:center}
+.gd-row>*{flex:1;min-width:0}
+.gd-row .gd-btn{margin-top:7px}
+.gd-bg{display:inline-block;border-radius:99px;padding:3px 8px;font-size:9px;font-weight:800;white-space:nowrap}
+.gd-bg.a{background:#fffbeb;color:#b45309}.gd-bg.i{background:#eef2ff;color:#4338ca}.gd-bg.g{background:#f1f5f9;color:#334155}.gd-bg.v{background:#ecfdf3;color:#15803d}.gd-bg.r{background:#fef2f2;color:#b91c1c}
+.gd-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:linear-gradient(135deg,#071d4d,#0a3a9a);border-radius:16px;padding:4px;margin-top:9px}
+.gd-tab{position:relative;text-align:center;color:#a9c3ff;border-radius:12px;padding:5px 1px;font-size:7.5px;font-weight:700;line-height:1.15}
+.gd-tab i{display:block;font-style:normal;font-size:14px;margin-bottom:1px}
+.gd-tab.on{background:linear-gradient(135deg,#2a7bff,#7db4ff);color:#fff}
+.gd-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin-top:8px}
+.gd-fc{background:var(--gd-card);border:1px solid var(--gd-line);border-radius:12px;padding:6px 8px;text-align:center;font-size:9.5px;font-weight:700;line-height:1.25}
+.gd-fc i{display:block;font-style:normal;font-size:17px;margin-bottom:1px}
+.gd-ar{color:#2a7bff;font-weight:800;font-size:13px}
+.gd-hl,.hl{outline:2.5px solid #ef4444;outline-offset:2px;animation:gdPulse 1.4s ease-in-out infinite}
+@keyframes gdPulse{0%,100%{outline-color:#ef4444;outline-offset:2px}50%{outline-color:#fca5a5;outline-offset:5px}}
+.gd-pt{position:absolute;right:-2px;bottom:-15px;font-size:19px;line-height:1;animation:gdBob 1s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));z-index:2;font-weight:400}
+@keyframes gdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.gd-dim{opacity:.55}
+.gd-bal{background:linear-gradient(135deg,#050f2e,#0a3a9a 50%,#2a7bff);color:#fff;border-radius:15px;padding:11px}
+.gd-bal b{display:block;font-size:18px;font-weight:800}
+.gd-bal small{opacity:.8;font-size:9px}
+.gd-dash{border:1.5px dashed #94a3b8;border-radius:10px;padding:8px;text-align:center;color:var(--gd-mut);font-size:9.5px;margin-top:6px}
+.gd-line{height:6px;border-radius:4px;background:var(--gd-line);margin:5px 0}
+.gd-ok{color:#15803d;font-weight:800;font-size:10px;margin-top:5px}
+.gd-ko{color:#dc2626;font-weight:800;font-size:10px;margin-top:5px}
+@media(prefers-reduced-motion:reduce){.gd-hl,.hl,.gd-pt{animation:none}}
+/* boutons « Guide » : bandeau sous l'en-tête du tableau de bord, pastille sur l'écran de connexion */
+.gd-open{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.1;white-space:nowrap;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gd-open:active{transform:scale(.97)}
+.gd-wide{display:flex;width:100%;padding:9px 14px;font-size:13.5px}
+.gd-wide small{font-weight:500;opacity:.85;font-size:11.5px}
+#auth-view .gd-open{background:rgba(255,255,255,.95);color:#374151;border-color:#e5e7eb;padding:9px 14px;font-weight:700}
+</style>
 </head>
 <body class="bg-gray-50 min-h-screen">
 <div id="toast" class="hidden"></div>
@@ -251,7 +381,7 @@ html[data-theme=dark] .dr-clear{color:#f87171}
 
 <!-- ============ CONNEXION ============ -->
 <div id="auth-view" class="hidden min-h-screen flex items-center justify-center p-4 relative">
-  <div class="absolute top-6 right-6" style="display:flex;gap:8px;align-items:center"><button id="theme-toggle-a" type="button" class="theme-btn" aria-label="Mode nuit">🌙</button>
+  <div class="absolute top-6 right-6" style="display:flex;gap:8px;align-items:center"><button id="guide-btn-a" type="button" class="gd-open" aria-label="Consulter le guide" title="Consulter le guide">📖 Guide</button><button id="theme-toggle-a" type="button" class="theme-btn" aria-label="Mode nuit">🌙</button>
     <button id="lang-toggle" type="button" class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition cursor-pointer">🌐 <span id="current-lang-text">EN</span></button>
   </div>
   <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md border border-gray-100">
@@ -311,6 +441,7 @@ html[data-theme=dark] .dr-clear{color:#f87171}
       <div class="flex items-center gap-3"><div class="brand-mark sm">📦</div><div><h1 class="text-xl font-extrabold text-swiftblue tracking-tight">SwiftWay Logistics</h1><p id="user-email" class="text-xs text-gray-500 break-all"></p></div></div>
       <div class="flex items-center gap-2"><button id="theme-toggle-c" type="button" class="theme-btn" aria-label="Mode nuit">🌙</button><button id="logout-btn" type="button" class="text-sm font-semibold text-gray-600 hover:text-red-600 border border-gray-200 rounded-full px-4 py-2 bg-white transition cursor-pointer">Se déconnecter</button></div>
     </div>
+    <div class="max-w-3xl mx-auto px-4 pb-3" style="margin-top:-4px"><button id="guide-btn" type="button" class="gd-open gd-wide" aria-label="Consulter le guide" title="Consulter le guide">📖 Consulter le guide <small>· comment ça marche ?</small></button></div>
   </header>
   <main class="max-w-3xl mx-auto px-4 py-6">
     <div id="dtabs" class="grid grid-cols-6 gap-1 bg-gray-100 p-1 rounded-xl mb-6">
@@ -5276,6 +5407,476 @@ setInterval(() => { if (document.visibilityState === 'visible') { trCheckIncomin
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') trCheckIncoming(); });
 // Bandeau sur l'écran de connexion lorsqu'un lien de double contrôle est en attente
 { const n = $('co-auth-note'); if (n && coPending()) n.classList.remove('hidden'); }
+})();
+</script>
+<script id="gd-js">
+/* =====================================================================
+   GUIDE UTILISATEUR : espace unique d'aide (module autonome)
+   - Visite de bienvenue à la première ouverture (Terminer / Passer / Plus tard)
+   - Bouton « Guide » toujours disponible (en-tête du tableau de bord et écran de connexion)
+   - Catalogue classé par thème, avec schémas des écrans, boutons et endroits où cliquer
+   Mémorisation : métadonnées du compte (user_metadata.sw_guide) + copie locale ; aucun SQL requis.
+   ===================================================================== */
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/* ---------- Briques des schémas (maquettes de l'écran) ---------- */
+const HL = (hl) => (hl ? ' hl' : '');
+const PT = (hl) => (hl ? '<b class="gd-pt">👆</b>' : '');
+const ph = (...p) => `<div class="gd-fig"><div class="gd-ph">${p.join('')}</div></div>`;
+const hd = (hl) => `<div class="gd-hd" style="flex-wrap:wrap"><div class="gd-lg">📦</div><div class="gd-hn">SwiftWay Logistics<small>votre@gmail.com<br>👤 Mon pseudo ✏️</small></div><div class="gd-hb"><span class="gd-pill">🌙</span><span class="gd-pill">Quitter</span></div><div class="gd-pill${HL(hl === 'guide')}" style="flex:1 1 100%;text-align:center;padding:5px;margin-top:2px">📖 Consulter le guide${PT(hl === 'guide')}</div></div>`;
+const TABS = [['wallet', '💳', 'Portefeuille'], ['new', '➕', 'Nouveau'], ['track', '🔎', 'Suivi'], ['list', '📦', 'Mes colis'], ['tickets', '✈️', 'Mes billets'], ['help', '💬', 'Messages']];
+const tb = (act) => `<div class="gd-tabs">${TABS.map((t) => `<div class="gd-tab${t[0] === act ? ' on hl' : ''}"><i>${t[1]}</i>${t[2]}${t[0] === act ? '<b class="gd-pt" style="bottom:-17px;right:2px">👆</b>' : ''}</div>`).join('')}</div>`;
+const bt = (t, k, hl) => `<div class="gd-btn ${k || 'p'}${HL(hl)}">${t}${PT(hl)}</div>`;
+const fi = (l, v, hl) => `${l ? `<div class="gd-lbl">${l}</div>` : ''}<div class="gd-in${HL(hl)}">${v || '&nbsp;'}${PT(hl)}</div>`;
+const bx = (...p) => `<div class="gd-box">${p.join('')}</div>`;
+const tt = (t, x) => `<div class="gd-t">${t}</div>${x ? `<div class="gd-x">${x}</div>` : ''}`;
+const tx = (t) => `<div class="gd-x">${t}</div>`;
+const bg = (t, k) => `<span class="gd-bg ${k}">${t}</span>`;
+const row = (...p) => `<div class="gd-row">${p.join('')}</div>`;
+const flow = (a) => `<div class="gd-flow">${a.map((x, i) => (i ? '<span class="gd-ar">➜</span>' : '') + `<span class="gd-fc"><i>${x[0]}</i>${x[1]}</span>`).join('')}</div>`;
+const chain = () => `<div class="gd-flow">${bg('En attente', 'g')}<span class="gd-ar">➜</span>${bg('En transit', 'i')}<span class="gd-ar">➜</span>${bg('En cours de livraison', 'a')}<span class="gd-ar">➜</span>${bg('Livré', 'v')}</div>`;
+const bal = (v, sub) => `<div class="gd-bal"><small>Solde du portefeuille</small><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+const login = (tab, ...p) => `<div style="text-align:center;padding:6px 2px"><div class="gd-lg" style="margin:0 auto 4px;width:34px;height:34px;font-size:18px;background:linear-gradient(135deg,#0047AB,#2a7bff)">📦</div><div class="gd-t" style="color:#0047AB;font-size:13px">SwiftWay Logistics</div></div>${row(`<div class="gd-btn ${tab === 'l' ? 'p' : 'o'}">Connexion</div>`, `<div class="gd-btn ${tab === 's' ? 'p' : 'o'}${HL(tab === 'S')}">S'inscrire${PT(tab === 'S')}</div>`)}${p.join('')}`;
+const cardOf = (t, ...p) => bx(tt(t), ...p);
+const note = (k, t) => `<div class="gd-note ${k}"><span>${k === 'tip' ? '💡' : '⚠️'}</span><div>${t}</div></div>`;
+
+/* ---------- Catalogue : thèmes ---------- */
+const CATS = [
+  { id: 'start', ic: '🚀', t: 'Premiers pas', d: 'Compte, connexion, écran principal, pseudo' },
+  { id: 'wallet', ic: '💳', t: 'Portefeuille', d: 'Solde, recharge MoMo / Orange Money, transfert' },
+  { id: 'parcel', ic: '🧾', t: 'Reçus de colis', d: 'Créer, payer, voir, partager un reçu A5' },
+  { id: 'track', ic: '🔎', t: 'Suivi des colis', d: 'Code de suivi, étapes, lien, accusé de réception' },
+  { id: 'list', ic: '📦', t: 'Mes colis', d: 'Rechercher, annuler, supprimer, colis partagés' },
+  { id: 'flight', ic: '✈️', t: 'Billets d’avion', d: 'Créer un billet, retrouver et partager' },
+  { id: 'dc', ic: '🔗', t: 'Double contrôle', d: 'Partager un billet ou un reçu par lien' },
+  { id: 'msg', ic: '💬', t: 'Messages et assistance', d: 'Écrire à l’assistance, lire les annonces' },
+  { id: 'faq', ic: '❓', t: 'Problèmes fréquents', d: 'Les questions les plus courantes' }
+];
+
+/* ---------- Catalogue : articles ---------- */
+const A = [];
+const add = (o) => A.push(o);
+
+add({ id: 'account', c: 'start', ic: '📝', t: 'Créer mon compte et me connecter', d: 'Inscription avec Gmail et téléphone, puis connexion', kw: 'inscription inscrire compte creer connexion connecter login gmail email telephone mot de passe pseudo',
+  intro: 'Pour utiliser SwiftWay Logistics, il faut un compte. La création prend moins d’une minute.',
+  steps: [
+    { h: 'Ouvrez la plateforme', p: 'Vous arrivez sur l’écran de <b>Connexion</b>. Si vous n’avez pas encore de compte, passez à l’inscription.', f: ph(login('l', fi('Email ou Numéro de téléphone', 'votre@gmail.com ou 6XXXXXXXX'), fi('Mot de passe', '••••••••'), bt('Se connecter'))) },
+    { h: 'Touchez « S’inscrire »', p: 'Le bouton <b>S’inscrire</b> se trouve en haut du cadre blanc, à droite de « Connexion ».', f: ph(login('S')) },
+    { h: 'Remplissez le formulaire', p: '<b>Pseudo</b> (le nom avec lequel on peut vous appeler), <b>Gmail</b> (une adresse qui se termine par <b>@gmail.com</b>), <b>Numéro de téléphone</b> (au moins 9 chiffres), puis le <b>Mot de passe</b> à saisir deux fois. L’icône 👁️ permet de voir ce que vous tapez.', f: ph(login('s', fi('Pseudo', 'Marie237'), fi('Gmail', 'marie@gmail.com'), fi('Numéro de téléphone', '+237 6XXXXXXXX'), fi('Mot de passe', '••••••••'), fi('Confirmer le mot de passe', '••••••••'))) },
+    { h: 'Validez l’inscription', p: 'Touchez <b>S’inscrire</b>. Un message vous demande de vérifier votre Gmail pour confirmer le compte : ouvrez le message reçu et confirmez.', f: ph(login('s', bt('S’inscrire', 'p', true), `<div class="gd-box" style="background:#ecfdf3;border-color:#a7f3d0"><div class="gd-x" style="color:#065f46">Compte créé ! Vérifiez votre Gmail pour confirmer votre compte, puis connectez-vous.</div></div>`)) },
+    { h: 'Connectez-vous', p: 'Revenez sur <b>Connexion</b>. Saisissez votre <b>e-mail ou votre numéro de téléphone</b> et votre mot de passe, puis touchez <b>Se connecter</b>. Dès votre première connexion, ce guide s’ouvre pour vous accompagner.', f: ph(login('l', fi('Email ou Numéro de téléphone', 'marie@gmail.com'), fi('Mot de passe', '••••••••'), bt('Se connecter', 'p', true))) }
+  ],
+  tips: ['Un même e-mail ou un même numéro ne peut servir qu’à un seul compte.'], warns: ['Utilisez uniquement une adresse Gmail : les autres adresses sont refusées.'], see: ['forgot', 'pseudo'] });
+
+add({ id: 'forgot', c: 'start', ic: '🔑', t: 'Mot de passe oublié', d: 'Récupérer l’accès avec l’aide de l’assistance', kw: 'mot de passe oublie perdu reinitialiser nouveau whatsapp provisoire',
+  intro: 'Vous ne vous souvenez plus de votre mot de passe ? L’assistance vous en renvoie un nouveau sur WhatsApp.',
+  steps: [
+    { h: 'Touchez « Mot de passe oublié ? »', p: 'Le lien est situé sous le bouton « Se connecter ».', f: ph(login('l', fi('Email ou Numéro de téléphone', ''), fi('Mot de passe', ''), bt('Se connecter'), `<div style="text-align:center;margin-top:8px;font-weight:800;color:#0047AB;position:relative" class="${HL(true).trim()}">Mot de passe oublié ?${PT(true)}</div>`)) },
+    { h: 'Indiquez votre e-mail et votre téléphone', p: 'Remplissez <b>les deux cases</b> si possible : si vous vous trompez dans l’une, l’autre permet quand même de retrouver votre compte.', f: ph(`<div class="gd-t" style="text-align:center;font-size:13px">Mot de passe oublié</div>`, fi('Adresse e-mail', 'marie@gmail.com'), fi('Numéro de téléphone', '6XX XX XX XX'), bt('Envoyer la demande', 'p', true)) },
+    { h: 'Recevez le mot de passe provisoire', p: 'L’assistance reçoit votre demande et vous écrit sur <b>WhatsApp</b> avec un mot de passe provisoire. Vous pouvez aussi la contacter directement avec les boutons affichés sur cet écran.', f: ph(bt('💬 Contacter par WhatsApp', 's'), bt('✉️ Contacter par E-mail', 'p')) },
+    { h: 'Choisissez votre propre mot de passe', p: 'Connectez-vous avec le mot de passe provisoire. Un encadré orange <b>« Choisissez votre nouveau mot de passe »</b> apparaît : saisissez le mot de passe reçu, puis votre nouveau mot de passe deux fois, et touchez <b>Enregistrer mon mot de passe</b>.', f: ph(bx(tt('🔑 Choisissez votre nouveau mot de passe'), fi('', 'Mot de passe reçu (provisoire)'), fi('', 'Nouveau mot de passe (6 caractères minimum)'), fi('', 'Confirmer le nouveau mot de passe'), bt('Enregistrer mon mot de passe', 'p', true))) }
+  ],
+  tips: ['Le nouveau mot de passe doit contenir au moins 6 caractères.'], see: ['account', 'msg-pw'] });
+
+add({ id: 'screen', c: 'start', ic: '🧭', t: 'Découvrir l’écran principal', d: 'L’en-tête et la barre de navigation du bas', kw: 'ecran principal navigation onglets menu barre en-tete portefeuille nouveau suivi mes colis billets messages',
+  intro: 'Tout se fait depuis deux zones : l’<b>en-tête</b> en haut et la <b>barre de navigation</b> en bas de l’écran.',
+  steps: [
+    { h: 'L’en-tête (en haut)', p: 'Il affiche votre e-mail et votre pseudo. À droite : <b>🌙</b> (mode nuit) et <b>Se déconnecter</b>. Juste dessous, le bandeau <b>📖 Consulter le guide</b> ouvre ce guide à tout moment.', f: ph(hd('guide')) },
+    { h: 'La barre du bas : 6 onglets', p: 'Touchez un onglet pour changer de page. L’onglet actif est coloré en bleu clair.', f: ph(tb('list')) },
+    { h: 'À quoi sert chaque onglet ?', p: '<b>💳 Portefeuille</b> : votre solde, recharges et transferts.<br><b>➕ Nouveau</b> : créer un reçu de colis ou un billet d’avion.<br><b>🔎 Suivi</b> : suivre un colis avec son code.<br><b>📦 Mes colis</b> : tous vos colis et reçus.<br><b>✈️ Mes billets</b> : vos billets d’avion.<br><b>💬 Messages</b> : l’assistance, les annonces et notifications.', f: flow([['💳', 'Portefeuille'], ['➕', 'Nouveau'], ['🔎', 'Suivi'], ['📦', 'Mes colis'], ['✈️', 'Billets'], ['💬', 'Messages']]) },
+    { h: 'Les pastilles rouges', p: 'Un petit badge sur <b>Mes colis</b> ou <b>Messages</b> signale une nouveauté (un colis qui a avancé, un message de l’assistance).', f: ph(`<div class="gd-tabs"><div class="gd-tab"><i>📦</i>Mes colis<b class="gd-bg r" style="position:absolute;top:-4px;right:1px;font-size:8px;padding:1px 5px">2</b></div><div class="gd-tab"><i>💬</i>Messages<b class="gd-bg r" style="position:absolute;top:-4px;right:1px;font-size:8px;padding:1px 5px">1</b></div></div>`) }
+  ], see: ['pseudo', 'theme'] });
+
+add({ id: 'pseudo', c: 'start', ic: '👤', t: 'Choisir ou modifier mon pseudo', d: 'Le nom affiché aux personnes à qui vous partagez un colis', kw: 'pseudo nom afficher profil modifier choisir unique prive',
+  intro: 'Votre pseudo est le seul nom montré aux personnes à qui vous partagez un colis ou un billet. Votre e-mail et votre numéro restent privés.',
+  steps: [
+    { h: 'Touchez votre pseudo dans l’en-tête', p: 'Sous votre e-mail, le bouton <b>👤 Choisir mon pseudo</b> (ou votre pseudo suivi de ✏️) ouvre la fenêtre de saisie.', f: ph(hd(), `<div class="gd-pill hl" style="display:inline-block;margin-top:8px;background:#0a3a9a;color:#fff">👤 Choisir mon pseudo${PT(true)}</div>`) },
+    { h: 'Saisissez puis enregistrez', p: 'Le pseudo compte <b>3 à 24 caractères</b> : lettres, chiffres, espace, point, tiret ou underscore. Il doit être <b>unique</b> : si un autre utilisateur l’a déjà, choisissez-en un autre. Touchez <b>Enregistrer</b>.', f: ph(bx(tt('👤 Choisissez votre pseudo', 'Le nom avec lequel on peut vous appeler'), fi('Pseudo', 'Marie237', true), bt('Enregistrer', 'p'), bt('Plus tard', 'o'))) }
+  ],
+  warns: ['Le pseudo est obligatoire avant de partager un colis ou un billet par lien de double contrôle.'], see: ['dc-share'] });
+
+add({ id: 'theme', c: 'start', ic: '🌙', t: 'Mode nuit et langue', d: 'Changer l’apparence et la langue de l’écran de connexion', kw: 'mode nuit sombre clair theme langue anglais francais',
+  intro: 'Vous pouvez reposer vos yeux avec le mode nuit, et passer l’écran de connexion en anglais.',
+  steps: [
+    { h: 'Activer le mode nuit', p: 'Touchez le bouton <b>🌙</b> en haut à droite (en-tête du tableau de bord ou écran de connexion). Touchez-le encore pour revenir au mode clair. Votre choix est mémorisé sur cet appareil.', f: ph(hd()) },
+    { h: 'Changer la langue de la connexion', p: 'Sur l’écran de connexion, le bouton <b>🌐 EN</b> passe les textes en anglais ; <b>🌐 FR</b> les remet en français.', f: ph(`<div style="display:flex;justify-content:flex-end;gap:6px"><span class="gd-pill" style="background:#fff;color:#374151;border-color:#e5e7eb">🌙</span><span class="gd-pill hl" style="background:#fff;color:#374151;border-color:#e5e7eb">🌐 EN${PT(true)}</span></div>`) }
+  ] });
+
+add({ id: 'balance', c: 'wallet', ic: '💰', t: 'Lire mon solde et mes crédits', d: 'Où voir combien il vous reste', kw: 'solde portefeuille argent credit promotionnel fcfa combien',
+  go: 'wallet', intro: 'Votre portefeuille contient l’argent qui paie les reçus de colis et les billets d’avion.',
+  steps: [
+    { h: 'Ouvrez l’onglet Portefeuille', p: 'Touchez <b>💳 Portefeuille</b> dans la barre du bas.', f: ph(tb('wallet')) },
+    { h: 'Lisez le grand encadré bleu', p: 'Le montant affiché est votre <b>solde</b> en FCFA. S’il vous a été offert un <b>crédit promotionnel</b>, une ligne 🎁 le précise sous le solde : il sert uniquement à l’usage indiqué (reçus ou billets) et ne peut pas être transféré.', f: ph(bal('12 500 FCFA', '🎁 Crédit promotionnel inclus : 🧾 1 100 FCFA pour les reçus de colis')) }
+  ], see: ['recharge', 'transfer'] });
+
+add({ id: 'recharge', c: 'wallet', ic: '➕', t: 'Recharger mon portefeuille (MoMo / Orange Money)', d: 'Envoyer une demande de recharge avec la preuve de paiement', kw: 'recharge recharger momo orange money mtn om paiement depot credit transaction capture preuve',
+  go: 'wallet#recharge-form', intro: 'Vous payez par <b>MTN Money</b> ou <b>Orange Money</b>, puis vous envoyez la preuve. Un administrateur vérifie et crédite votre solde.',
+  steps: [
+    { h: 'Allez au formulaire de recharge', p: 'Dans l’onglet <b>💳 Portefeuille</b>, touchez le bouton <b>➕ Recharger</b> : la page descend directement vers le formulaire « Demander une recharge ».', f: ph(tb('wallet'), row(`<div class="gd-btn o">💸 Transférer</div>`, `<div class="gd-btn p hl">➕ Recharger${PT(true)}</div>`)) },
+    { h: 'Choisissez l’opérateur et payez', p: 'Sélectionnez <b>MTN Money (MoMo)</b> ou <b>Orange Money (OM)</b>. Les numéros de paiement s’affichent juste dessous : effectuez le paiement depuis votre téléphone vers ce numéro.', f: ph(bx(tt('Demander une recharge'), fi('Opérateur', 'MTN Money (MoMo)', true), `<div class="gd-dash">Numéro de paiement affiché ici</div>`)) },
+    { h: 'Renseignez le montant et la preuve', p: '<b>Montant (FCFA)</b> : au moins <b>1 100</b>. <b>ID de la transaction</b> : le numéro reçu par SMS après le paiement. <b>Capture d’écran</b> : la photo du SMS ou de l’écran de confirmation.', f: ph(bx(fi('Montant (FCFA)', '5000'), fi('ID de la transaction', 'MP240101.1234.A56789'), fi('Capture d’écran de la preuve de paiement', '📎 Choisir un fichier', true))) },
+    { h: 'Envoyez la demande', p: 'Touchez <b>Envoyer la demande</b>. Elle apparaît dans la liste avec le statut <b>En attente</b>.', f: ph(bt('Envoyer la demande', 'p', true), row(bg('En attente', 'a'))) },
+    { h: 'Attendez la validation', p: 'Quand l’administrateur a vérifié, la demande passe à <b>Approuvée</b> (votre solde est crédité) ou <b>Rejetée</b> (avec le motif du refus).', f: flow([['📝', 'Demande'], ['⏳', 'En attente'], ['✅', 'Approuvée<br>solde crédité']]) }
+  ],
+  tips: ['Gardez le SMS de confirmation jusqu’à ce que la recharge soit approuvée.'], warns: ['Une capture illisible ou un mauvais ID de transaction peut entraîner un rejet.'], see: ['recharge-hist', 'faq-credit'] });
+
+add({ id: 'recharge-hist', c: 'wallet', ic: '🕘', t: 'Suivre mes demandes de recharge', d: 'Statuts, motif de refus, nettoyage de la liste', kw: 'historique demandes recharge statut approuvee rejetee attente supprimer ligne journal',
+  go: 'wallet', intro: 'Toutes vos demandes de recharge restent visibles dans l’onglet Portefeuille, sous le formulaire.',
+  steps: [
+    { h: 'Repérez la liste des demandes', p: 'Chaque ligne montre le montant, l’opérateur, la date et un <b>badge de statut</b>.', f: ph(bx(row(tt('5 000 FCFA', 'MTN · aujourd’hui'), bg('En attente', 'a'))), bx(row(tt('2 000 FCFA', 'Orange · hier'), bg('Approuvée', 'v'))), bx(row(tt('1 500 FCFA', 'MTN · lundi'), bg('Rejetée', 'r')))) },
+    { h: 'Lisez le motif d’un refus', p: 'Pour une demande <b>Rejetée</b>, une ligne « Motif du refus » explique ce qu’il faut corriger. Refaites ensuite une demande propre.', f: ph(bx(row(tt('1 500 FCFA'), bg('Rejetée', 'r')), tx('Motif du refus : capture illisible'))) },
+    { h: 'Nettoyez votre journal', p: 'Les demandes déjà traitées (approuvées ou rejetées) ont un bouton <b>Supprimer</b>. Les demandes en attente ne peuvent pas être supprimées.', f: ph(bt('Supprimer', 'd', true)) }
+  ], see: ['recharge'] });
+
+add({ id: 'transfer', c: 'wallet', ic: '💸', t: 'Transférer du crédit à un autre utilisateur', d: 'Envoyer de l’argent du portefeuille à un autre compte', kw: 'transfert transferer envoyer credit argent destinataire reference montant',
+  go: 'wallet', intro: 'Vous pouvez envoyer une partie de votre solde à n’importe quel utilisateur de SwiftWay Logistics, instantanément.',
+  steps: [
+    { h: 'Touchez « Transférer »', p: 'Dans l’onglet <b>💳 Portefeuille</b>, le bouton <b>💸 Transférer</b> ouvre la fenêtre « Transférer du crédit ».', f: ph(tb('wallet'), row(`<div class="gd-btn p hl">💸 Transférer${PT(true)}</div>`, `<div class="gd-btn o">➕ Recharger</div>`)) },
+    { h: 'Indiquez le destinataire', p: 'Saisissez son <b>e-mail ou son numéro de téléphone</b>. Après un instant, le message vert <b>✓ Compte trouvé</b> apparaît avec son nom. Si aucun compte ne correspond, vérifiez la saisie.', f: ph(bx(tt('Transférer du crédit'), fi('Destinataire (e-mail ou numéro)', 'ami@gmail.com', true), `<div class="gd-ok">✓ Compte trouvé : Paul237</div>`)) },
+    { h: 'Saisissez le montant', p: 'Entrez un <b>montant entier en FCFA</b> (un minimum et un maximum par transfert peuvent s’appliquer). Vous pouvez ajouter un <b>message</b> facultatif.', f: ph(bx(fi('Montant (FCFA)', '2000', true), fi('Message (facultatif)', 'Merci !'))) },
+    { h: 'Vérifiez puis confirmez', p: 'Touchez <b>Continuer</b> : un récapitulatif montre le destinataire, le montant et <b>votre solde après</b> le transfert. Si tout est bon, touchez <b>Confirmer et envoyer</b>.', f: ph(bx(tt('Confirmer le transfert'), tx('Destinataire : Paul237'), tx('Montant envoyé : 2 000 FCFA'), tx('Votre solde après : 10 500 FCFA')), row(`<div class="gd-btn o">Modifier</div>`, bt('Confirmer et envoyer', 'p', true))) },
+    { h: 'Gardez la référence', p: 'L’écran « Transfert envoyé » affiche une <b>référence</b>. Touchez <b>Copier la référence</b> si vous voulez la conserver, puis <b>Terminé</b>. Le transfert reste dans votre historique.', f: ph(bx(tt('✅ Transfert envoyé'), tx('Référence : TR-XXXXXX')), bt('Copier la référence', 'o')) }
+  ],
+  warns: ['Un transfert est <b>immédiat</b> et ne peut pas être annulé : vérifiez bien le destinataire.', 'Les crédits promotionnels ne sont pas transférables.'], see: ['balance'] });
+
+add({ id: 'parcel-create', c: 'parcel', ic: '🧾', t: 'Créer un reçu de colis', d: 'Remplir le formulaire et générer le reçu A5 avec son code de suivi', kw: 'creer reçu recu colis expedition nouveau expediteur destinataire poids contenu agence signature couleur',
+  go: 'new:parcel', intro: 'Un reçu A5 officiel est généré pour chaque expédition, avec un <b>code de suivi</b> et un QR code.',
+  steps: [
+    { h: 'Ouvrez « Nouveau » puis « Créer un reçu »', p: 'Touchez <b>➕ Nouveau</b>. Deux grandes cartes apparaissent : choisissez <b>🧾 Créer un reçu</b>.', f: ph(tb('new'), bx(row(`<div class="gd-fc hl" style="flex:none;position:relative">✈️<br>Créer un billet d’avion</div>`, `<div class="gd-fc hl" style="flex:none;position:relative">🧾<br>Créer un reçu${PT(true)}</div>`))) },
+    { h: 'Expéditeur et destinataire', p: 'Remplissez pour chacun : <b>Nom complet</b>, <b>Téléphone</b>, <b>Adresse</b>, puis <b>Quartier</b> (facultatif), <b>Ville</b>, <b>Région / Province</b> et <b>Pays</b>. L’e-mail est facultatif.', f: ph(bx(tt('Expéditeur', 'La personne qui envoie le colis'), fi('Nom complet', 'Marie Ngo'), fi('Téléphone', '+237 6XXXXXXXX')), bx(tt('Destinataire', 'La personne qui reçoit le colis'), fi('Nom complet', 'Paul Biya'))) },
+    { h: 'Décrivez le colis', p: '<b>Contenu</b>, <b>type de colis</b>, <b>nombre</b> et <b>poids total (kg)</b> sont obligatoires. Les <b>dimensions</b>, la <b>valeur déclarée</b> et les <b>frais de transport</b> sont facultatifs. Choisissez aussi la <b>devise affichée</b> sur le reçu.', f: ph(bx(tt('Le colis', 'Ce que vous envoyez'), fi('Contenu du colis', 'Vêtements', true), row(fi('Nombre de colis', '1'), fi('Poids total (kg)', '4.5')))) },
+    { h: 'Réglez la livraison', p: 'Indiquez l’<b>agence / transporteur</b> (c’est le seul nom affiché sur le reçu), le <b>type de service</b> (Standard ou Express), le <b>passage des étapes</b>, <b>qui paie la livraison</b>, un éventuel <b>pays d’escale</b>, la <b>douane</b> et si le colis est <b>fragile</b>.', f: ph(bx(tt('Livraison'), fi('Agence / Transporteur', 'Agence Voyage Central'), fi('Type de service', 'Standard'), fi('Passage des étapes', 'Automatique (le colis avance tout seul)'))) },
+    { h: 'Signatures et couleurs', p: 'Signez avec le doigt ou la souris dans les deux cadres (facultatif) : elles s’impriment en encre bleue. Choisissez ensuite la <b>couleur de l’en-tête</b> du reçu.', f: ph(bx(tt('Signatures'), `<div class="gd-dash" style="padding:16px">✍️ Signez ici</div>`, tx('Effacer'))) },
+    { h: 'Contrôlez le coût puis créez', p: 'L’encadré <b>« Coût de génération du reçu »</b> montre le prix et votre solde, avec ✔ <b>Solde suffisant</b> ou ✖ <b>Solde insuffisant</b>. Si tout est bon, touchez le bouton du bas <b>« Payer … et créer l’expédition »</b>. Le reçu s’ouvre aussitôt.', f: ph(bx(tt('Coût de génération du reçu'), `<div class="gd-t" style="font-size:16px;color:#0047AB">1 100 FCFA</div>`, tx('Votre solde : 12 500 FCFA'), `<div class="gd-ok">✔ Solde suffisant</div>`), bt('Payer 1 100 FCFA et créer l’expédition', 'p', true)) }
+  ],
+  tips: ['Ce que vous tapez est enregistré automatiquement en brouillon : vous pouvez quitter la page et reprendre plus tard.'], warns: ['Si le solde est insuffisant, rechargez d’abord votre portefeuille.'], see: ['parcel-steps', 'parcel-draft', 'recharge'] });
+
+add({ id: 'parcel-steps', c: 'parcel', ic: '⏱️', t: 'Étapes automatiques ou manuelles, Standard ou Express', d: 'Comment le colis avance et en combien de temps', kw: 'etapes automatique manuel standard express duree delai livraison estimee transit',
+  go: 'new:parcel', intro: 'Chaque colis passe par quatre étapes. Vous décidez s’il avance tout seul ou si c’est vous qui le faites avancer.',
+  steps: [
+    { h: 'Les quatre étapes', p: 'Le colis passe de <b>En attente</b> à <b>En transit</b>, puis <b>En cours de livraison</b> et enfin <b>Livré</b>. Un colis peut aussi devenir <b>Colis annulé</b>.', f: ph(chain()) },
+    { h: 'Automatique ou manuel', p: 'Dans « Livraison », le champ <b>Passage des étapes</b> propose :<br>• <b>Automatique</b> : le colis avance seul selon les durées que vous fixez pour chaque étape ;<br>• <b>Manuel</b> : c’est vous qui modifiez les étapes depuis « Voir le suivi ».', f: ph(bx(fi('Passage des étapes', 'Automatique (le colis avance tout seul)', true), `<div class="gd-lbl">Durée de chaque étape avant le passage à la suivante</div><div class="gd-row"><div class="gd-in">12 h</div><div class="gd-in">00 min</div></div>`)) },
+    { h: 'Standard ou Express', p: '<b>Standard</b> : livraison estimée en <b>48 h</b>. <b>Express</b> : en <b>24 h</b>. La somme des durées des étapes doit rester dans ce délai : le total s’affiche en rouge s’il est dépassé.', f: ph(bx(fi('Type de service', 'Express (plus rapide)', true), tx('Livraison estimée (automatique) : demain · délai 24 h'))) }
+  ], see: ['parcel-create', 'track-mine'] });
+
+add({ id: 'parcel-pay', c: 'parcel', ic: '🔒', t: 'Une expédition « Non payé » : obtenir le code de suivi', d: 'Débloquer le reçu et le code d’une expédition', kw: 'non paye payer code suivi masque verrouille cadenas reçu recu debloquer',
+  go: 'list', intro: 'Une expédition non payée est verrouillée : son code de suivi est masqué (••••••••) tant que le reçu n’est pas payé.',
+  steps: [
+    { h: 'Ouvrez Mes colis', p: 'Touchez <b>📦 Mes colis</b>. La carte de l’expédition porte le badge <b>Non payé</b> et un cadenas 🔒.', f: ph(tb('list'), bx(row(tt('🔒 Expédition du 12/01', 'Code de suivi : ••••••••'), bg('Non payé', 'a')))) },
+    { h: 'Touchez « Voir le reçu A5 · prix »', p: 'Ce bouton ouvre le paiement du reçu. Si votre solde est suffisant, le reçu est débloqué : le <b>code de suivi</b>, le suivi et les modifications deviennent accessibles.', f: ph(bt('Voir le reçu A5 · 1 100 FCFA', 'p', true), bt('Supprimer', 'd')) }
+  ], warns: ['Aucun remboursement n’est prévu pour les frais de reçu déjà débités.'], see: ['recharge'] });
+
+add({ id: 'parcel-receipt', c: 'parcel', ic: '🖨️', t: 'Voir, colorer, partager ou imprimer un reçu', d: 'Le reçu A5 : image, PDF, impression', kw: 'recu reçu a5 voir partager telecharger pdf imprimer couleur image envoyer whatsapp',
+  go: 'list', intro: 'Le reçu A5 est le document officiel de l’expédition. Vous pouvez le consulter à tout moment.',
+  steps: [
+    { h: 'Ouvrez le reçu', p: 'Dans <b>📦 Mes colis</b>, touchez <b>Voir le reçu A5</b> sur la carte du colis.', f: ph(bx(tt('FR-123456', 'Douala → Paris'), row(`<div class="gd-btn o">Voir le suivi</div>`, `<div class="gd-btn o hl">Voir le reçu A5${PT(true)}</div>`))) },
+    { h: 'Changez les couleurs', p: 'Sous le reçu, choisissez la couleur de l’en-tête : le document change en direct. Le fond reste clair et le texte lisible.', f: ph(bx(tt('🎨 Couleurs du reçu'), `<div class="gd-row"><div class="gd-in" style="background:#0047AB;min-height:18px"></div><div class="gd-in" style="background:#16a34a;min-height:18px"></div><div class="gd-in" style="background:#dc2626;min-height:18px"></div><div class="gd-in" style="background:#7c3aed;min-height:18px"></div></div>`)) },
+    { h: 'Partager, télécharger ou imprimer', p: '<b>Partager</b> envoie le reçu en image vers WhatsApp, Messages, etc. <b>Télécharger (PDF)</b> enregistre un fichier. <b>Imprimer</b> lance l’impression sur papier A5.', f: ph(bt('Partager', 'p', true), row(`<div class="gd-btn o">Télécharger (PDF)</div>`, `<div class="gd-btn o">Imprimer</div>`)) }
+  ], see: ['track-link'] });
+
+add({ id: 'parcel-draft', c: 'parcel', ic: '💾', t: 'Le brouillon automatique', d: 'Reprendre un formulaire laissé en cours', kw: 'brouillon enregistre automatiquement reprendre effacer formulaire',
+  go: 'new', intro: 'Pour ne rien perdre, ce que vous saisissez dans un reçu ou un billet est mémorisé tout seul.',
+  steps: [
+    { h: 'Un bandeau le confirme', p: 'En haut du formulaire, <b>💾 Brouillon enregistré automatiquement</b> indique l’heure de la dernière sauvegarde.', f: ph(`<div class="gd-box" style="background:var(--gd-soft)"><div class="gd-x">💾 Brouillon enregistré automatiquement (14:32).</div></div>`) },
+    { h: 'Reprendre ou effacer', p: 'Revenez plus tard : vos informations sont revenues, même depuis un autre appareil. Pour repartir de zéro, touchez <b>Effacer le brouillon</b> et confirmez. Le brouillon disparaît aussi après un paiement réussi.', f: ph(bt('Effacer le brouillon', 'w', true)) }
+  ] });
+
+add({ id: 'track-search', c: 'track', ic: '🔎', t: 'Suivre un colis avec son code', d: 'L’onglet Suivi : coller le code et lire les étapes', kw: 'suivre suivi colis code rechercher tracking etapes position',
+  go: 'track', intro: 'Avec le code de suivi d’un colis, vous voyez où il en est.',
+  steps: [
+    { h: 'Ouvrez l’onglet Suivi', p: 'Touchez <b>🔎 Suivi</b> dans la barre du bas.', f: ph(tb('track')) },
+    { h: 'Collez le code de suivi', p: 'Saisissez ou collez le code dans le champ <b>« Collez votre code de suivi »</b>, puis touchez <b>Rechercher</b>.', f: ph(bx(tt('Suivre un colis'), fi('', 'SW-2K9F4A71', true), bt('Rechercher', 'p'))) },
+    { h: 'Lisez le résultat', p: 'Le colis s’affiche avec son <b>statut actuel</b> et l’historique des étapes (date et heure de chaque passage).', f: ph(chain()) }
+  ], see: ['track-mine', 'track-link'] });
+
+add({ id: 'track-mine', c: 'track', ic: '📍', t: 'Suivre mes propres colis', d: 'Voir le suivi, les étapes et la livraison estimée', kw: 'mes colis voir le suivi etapes statut livraison estimee masquer manuel modifier etape',
+  go: 'list', intro: 'Vos colis sont tous dans l’onglet Mes colis, avec leur statut en couleur.',
+  steps: [
+    { h: 'Repérez le statut', p: 'À droite de chaque colis, un badge indique son état. Sous le nom, la <b>livraison estimée</b> est affichée tant que le colis n’est pas livré.', f: ph(bx(row(tt('SW-2K9F4A71', 'Douala → Paris'), bg('En transit', 'i')), tx('Livraison estimée : demain'))) },
+    { h: 'Touchez « Voir le suivi »', p: 'Le détail des étapes se déplie sous la carte. Touchez <b>Masquer le suivi</b> pour le replier. Si vous avez choisi le mode <b>Manuel</b>, vous pouvez y faire avancer vous-même les étapes.', f: ph(bx(row(`<div class="gd-btn o hl">Voir le suivi${PT(true)}</div>`, `<div class="gd-btn o">Voir le reçu A5</div>`)), chain()) }
+  ], see: ['parcel-steps', 'track-link'] });
+
+add({ id: 'track-link', c: 'track', ic: '🔗', t: 'Envoyer le lien de suivi et lire l’accusé de réception', d: 'Savoir si le destinataire a consulté le suivi', kw: 'lien suivi copier destinataire accuse reception consulte vu qr code site de suivi',
+  go: 'list', intro: 'Donnez à votre destinataire un lien : il suit le colis sur le site de suivi, sans compte ni mot de passe.',
+  steps: [
+    { h: 'Copiez le lien de suivi', p: 'Sur la carte du colis, touchez <b>Copier le lien de suivi</b>, puis collez-le dans WhatsApp ou un SMS. Le <b>QR code</b> du reçu ouvre le même site.', f: ph(bx(row(`<div class="gd-btn o hl">Copier le lien de suivi${PT(true)}</div>`, `<div class="gd-btn o">🔗 Double contrôle</div>`))) },
+    { h: 'Lisez l’accusé de réception', p: 'Sous le colis, une ligne vous dit si le destinataire a ouvert le suivi : <b>⏳ pas encore consulté</b> tant qu’il ne l’a pas fait, puis le <b>nombre de consultations</b> et leurs dates dès qu’il consulte.', f: ph(bx(tt('SW-2K9F4A71'), tx('⏳ Accusé de réception : pas encore consulté sur le site de suivi'))) }
+  ], tips: ['Touchez la ligne de consultation pour voir chaque passage du destinataire, comme un accusé de lecture.'], see: ['track-mine'] });
+
+add({ id: 'list-search', c: 'list', ic: '🔍', t: 'Retrouver un colis dans la liste', d: 'Recherche par code, expéditeur ou pays', kw: 'rechercher filtrer colis code expediteur pays envoi destination escale liste',
+  go: 'list', intro: 'Quand vous avez beaucoup de colis, utilisez le cadre de recherche en haut de la liste.',
+  steps: [
+    { h: 'Cherchez par code de suivi', p: 'Dans <b>Rechercher un colis</b>, collez le code : la liste ne garde que le colis correspondant. Le compteur indique « n affiché(s) sur total ».', f: ph(bx(tt('Rechercher un colis'), fi('Code de suivi', 'SW-2K9F', true))) },
+    { h: 'Ouvrez les filtres avancés', p: 'Touchez <b>Filtres avancés (expéditeur, pays)</b> pour filtrer par <b>nom de l’expéditeur</b>, <b>pays d’envoi</b>, <b>pays de destination</b> ou <b>pays d’escale</b>.', f: ph(bx(`<div class="gd-t hl" style="color:#0047AB;position:relative">▸ Filtres avancés (expéditeur, pays)${PT(true)}</div>`)) }
+  ] });
+
+add({ id: 'list-cancel', c: 'list', ic: '🛑', t: 'Demander l’annulation d’un colis', d: 'Prévenir l’administrateur qu’un colis doit être annulé', kw: 'annuler annulation colis demande motif admin',
+  go: 'list', intro: 'Vous ne pouvez pas annuler seul un colis : vous envoyez une demande à l’administrateur, qui décide.',
+  steps: [
+    { h: 'Touchez « Demander l’annulation du colis »', p: 'Le bouton jaune se trouve sur la carte du colis. Il n’apparaît pas pour un colis déjà livré ou annulé.', f: ph(bt('Demander l’annulation du colis', 'w', true)) },
+    { h: 'Confirmez et donnez un motif', p: 'Confirmez la demande, puis écrivez un <b>motif</b> (facultatif). Le bouton est remplacé par <b>Annulation demandée</b> tant que l’administrateur n’a pas répondu.', f: ph(`<span class="gd-bg a">Annulation demandée</span>`) }
+  ], warns: ['Aucun remboursement du reçu n’est prévu.'] });
+
+add({ id: 'list-delete', c: 'list', ic: '🗑️', t: 'Supprimer un colis', d: 'Retirer définitivement un colis de ma liste', kw: 'supprimer effacer colis definitivement liste',
+  go: 'list', intro: 'La suppression enlève un colis de votre liste.',
+  steps: [
+    { h: 'Touchez « Supprimer »', p: 'Le bouton rouge se trouve sur la carte du colis.', f: ph(bt('Supprimer', 'd', true)) },
+    { h: 'Confirmez', p: 'Une fenêtre vous demande de confirmer : <b>Annuler</b> pour renoncer, <b>Confirmer</b> pour supprimer.', f: ph(bx(tx('Supprimer définitivement SW-2K9F4A71 ?'), row(`<div class="gd-btn o">Annuler</div>`, `<div class="gd-btn p">Confirmer</div>`))) }
+  ], warns: ['La suppression est <b>définitive</b>, sans remboursement des frais de reçu.'] });
+
+add({ id: 'list-shared', c: 'list', ic: '🤝', t: 'Un colis partagé avec moi', d: 'Comprendre la mention « Colis partagé par … »', kw: 'colis partage avec moi par pseudo recu lien double controle mettre a jour',
+  go: 'list', intro: 'Quand quelqu’un vous envoie un lien de double contrôle, son colis apparaît dans votre liste.',
+  steps: [
+    { h: 'Repérez la bande bleue', p: 'La carte porte <b>📌 🤝 Colis partagé · par &lt;pseudo&gt;</b>. Le colis est verrouillé : vous voyez ses informations mais vous ne pouvez pas les changer.', f: ph(`<div class="gd-box" style="padding:0;overflow:hidden"><div style="background:var(--gd-soft);padding:6px 9px" class="gd-x">📌 🤝 Colis partagé · par <b>Paul237</b></div><div style="padding:9px">${tt('SW-2K9F4A71', 'Douala → Paris')}</div></div>`) },
+    { h: 'Ce que vous pouvez faire', p: 'Mettre à jour le <b>suivi</b> du colis. Vous ne pouvez pas le partager à votre tour. Le propriétaire peut désactiver le lien à tout moment : le colis disparaît alors de votre liste.', f: ph(chain()) }
+  ], see: ['dc-share'] });
+
+add({ id: 'fly-create', c: 'flight', ic: '✈️', t: 'Créer un billet d’avion', d: 'Choisir le trajet, le vol, le passager, puis générer le billet', kw: 'billet avion creer generer vol depart arrivee aeroport passager classe compagnie bagage assurance devise style',
+  go: 'new:fly', intro: 'Le billet est généré avec un code de réservation (PNR), un numéro de vol et un code-barres, calculés automatiquement.',
+  steps: [
+    { h: 'Ouvrez « Nouveau » puis « Créer un billet d’avion »', p: 'Touchez <b>➕ Nouveau</b>, puis la carte <b>✈️ Créer un billet d’avion</b>.', f: ph(tb('new'), bx(row(`<div class="gd-fc hl" style="flex:none;position:relative">✈️<br>Créer un billet d’avion${PT(true)}</div>`, `<div class="gd-fc" style="flex:none">🧾<br>Créer un reçu</div>`))) },
+    { h: 'Départ et arrivée', p: 'Pour chacun : choisissez d’abord le <b>pays</b>, puis l’<b>aéroport</b> de la ville. Les deux aéroports doivent être différents.', f: ph(bx(tt('Départ', 'Choisissez le pays, puis l’aéroport de la ville'), fi('Pays', 'Cameroun'), fi('Aéroport', 'Douala (DLA)', true)), bx(tt('Arrivée'), fi('Pays', 'France'), fi('Aéroport', 'Paris (CDG)'))) },
+    { h: 'Le vol', p: '<b>Type de voyage</b> (aller simple ou aller-retour), <b>date</b> et <b>heure de départ</b>, <b>classe</b> (le prix change selon la classe), <b>compagnie aérienne</b> et <b>nombre d’escales</b> (avec leurs aéroports). La distance, la durée et l’heure d’arrivée sont calculées toutes seules.', f: ph(bx(tt('Vol'), fi('Type de voyage', 'Aller simple'), row(fi('Date du départ', '20/11/2026'), fi('Heure de départ', '08:00')), fi('Compagnie aérienne', 'Air France'))) },
+    { h: 'Le passager', p: 'Civilité, <b>nom</b>, <b>prénom</b>, <b>date de naissance</b>, nationalité, <b>numéro de passeport / CNI</b> et contact d’urgence. Ces données privées <b>ne figurent pas sur le billet</b>.', f: ph(bx(tt('Passager', 'Les données privées restent confidentielles'), fi('Nom', 'HUH'), fi('Prénom', 'Vjv'), fi('N° passeport / CNI', 'X1234567'))) },
+    { h: 'Devise, assurance, bagages et style', p: 'Choisissez la <b>devise</b> du billet, cochez l’<b>assurance voyage</b> si vous le souhaitez, le <b>nombre de bagages</b> et le <b>style du billet</b> (Style 1 à Style 8). Réglez les <b>couleurs</b> de l’en-tête plus bas.', f: ph(bx(tt('Devise et options'), fi('Devise du billet', 'XAF'), fi('Nombre de bagages', '1 bagage'), fi('Style du billet', 'Style 2', true))) },
+    { h: 'Vérifiez l’itinéraire', p: 'La carte <b>Itinéraire et horaires</b> montre les heures de départ, les escales, l’arrivée et la durée totale. <b>🔀 Nouvelle simulation des escales</b> tire de nouvelles durées d’escale.', f: ph(bx(tt('Itinéraire et horaires'), tx('DLA 08:00 ➜ CDG 15:10'), bt('🔀 Nouvelle simulation des escales', 'o'))) },
+    { h: 'Payez et générez', p: 'Le bouton du bas indique le prix : <b>« Payer … et générer le billet »</b>. Il débite les frais de génération de votre portefeuille et affiche le billet.', f: ph(bt('Payer 1 100 FCFA et générer le billet', 'p', true)) }
+  ],
+  warns: ['La compagnie choisie doit desservir l’itinéraire ; sinon un message vous invite à en choisir une autre.'], see: ['fly-roundtrip', 'fly-mine', 'recharge'] });
+
+add({ id: 'fly-roundtrip', c: 'flight', ic: '🔄', t: 'Aller-retour et escales', d: 'Ajouter un vol retour et des escales', kw: 'aller retour escale escales vol retour date retour simulation',
+  go: 'new:fly', intro: 'Le billet peut comporter des escales et un vol retour.',
+  steps: [
+    { h: 'Choisissez « Aller-retour »', p: 'Dans la carte <b>Vol</b>, changez <b>Type de voyage</b>. Une zone <b>↩ Vol retour</b> apparaît : renseignez la <b>date</b> et l’<b>heure du retour</b>.', f: ph(bx(fi('Type de voyage', 'Aller-retour', true)), bx(tt('↩ Vol retour'), fi('Date du retour', '30/11/2026'), fi('Heure de départ du retour', '08:00'))) },
+    { h: 'Ajoutez des escales', p: 'Réglez le <b>Nombre d’escales à l’aller</b> (et au retour). Pour chaque escale, choisissez le pays puis l’aéroport. Les durées d’escale sont simulées automatiquement.', f: ph(bx(fi('Nombre d’escales à l’aller', '1 escale(s)', true), `<div class="gd-box" style="background:var(--gd-soft)">${tt('Escale 1 (aller)')}${fi('Aéroport', 'Bruxelles (BRU)')}</div>`)) }
+  ], see: ['fly-create'] });
+
+add({ id: 'fly-mine', c: 'flight', ic: '🎫', t: 'Retrouver, voir et partager mes billets', d: 'Mes billets : billet, itinéraire, lien de partage', kw: 'mes billets voir billet itineraire partager telecharger pdf imprimer supprimer pnr',
+  go: 'tickets', intro: 'Tous vos billets d’avion sont réunis dans l’onglet Mes billets.',
+  steps: [
+    { h: 'Ouvrez Mes billets', p: 'Touchez <b>✈️ Mes billets</b>. Chaque billet affiche le trajet, la durée, la date, le vol, le <b>PNR</b> (code de réservation) et le prix.', f: ph(tb('tickets'), bx(row(tt('DLA', 'Douala'), `<div class="gd-x" style="text-align:center">— ✈ —</div>`, `<div style="text-align:right">${tt('CDG', 'Paris')}</div>`))) },
+    { h: 'Voir le billet', p: 'Touchez <b>Voir le billet</b> pour l’afficher en grand. Depuis l’affichage : <b>Partager</b> (image), <b>Télécharger (PDF)</b> ou <b>Imprimer</b>, et le choix des couleurs.', f: ph(row(`<div class="gd-btn p hl">Voir le billet${PT(true)}</div>`, `<div class="gd-btn o">Itinéraire</div>`)) },
+    { h: 'Consulter l’itinéraire', p: '<b>Itinéraire</b> déroule le détail du voyage : heures, escales et durée de chaque vol.', f: ph(bx(tt('Itinéraire du vol'), tx('08:00 Douala ✈ Vol 1 · 6 h 10'), tx('⏱ Escale · 1 h 30'))) },
+    { h: 'Partager ou supprimer', p: '<b>🔗 Double contrôle</b> crée un lien de partage. Le bouton de suppression retire le billet de votre liste.', f: ph(row(`<div class="gd-btn o hl">🔗 Double contrôle${PT(true)}</div>`, `<div class="gd-btn d">Supprimer</div>`)) }
+  ], warns: ['Supprimer un billet est définitif et sans remboursement des frais de génération.'], see: ['dc-share'] });
+
+add({ id: 'fly-price', c: 'flight', ic: '🧮', t: 'Comprendre le prix d’un billet', d: 'Comment le montant est calculé', kw: 'prix billet calcul tarif cout classe distance assurance bagage reduction offre devise taux',
+  go: 'new:fly', intro: 'Le prix affiché dans le formulaire se met à jour en direct.',
+  steps: [
+    { h: 'La base du calcul', p: 'Le tarif dépend de la <b>distance</b> entre les deux aéroports et de la <b>classe</b> choisie. Un <b>aller-retour</b> vaut le double d’un aller simple.', f: ph(flow([['📏', 'Distance'], ['💺', 'Classe'], ['↩', 'Aller-retour ×2']])) },
+    { h: 'Les ajouts', p: 'L’<b>assurance voyage</b> s’ajoute si elle est cochée. Les <b>bagages au-delà de la franchise</b> de la classe augmentent le tarif de base. Une <b>réduction</b> promotionnelle, si vous en avez une, est déduite et indiquée « réduction incluse ».', f: ph(bx(tx('Tarif de base 654,18 EUR'), tx('Assurance 18,29 EUR'), `<div class="gd-t">TOTAL 672,47 EUR</div>`)) },
+    { h: 'La devise', p: 'Le prix est montré dans la devise choisie, au <b>taux indicatif</b>. Les <b>frais de génération</b> du billet sont, eux, débités de votre portefeuille en FCFA.', f: ph(fi('Devise du billet', 'EUR', true)) }
+  ], see: ['fly-create'] });
+
+add({ id: 'dc-share', c: 'dc', ic: '📤', t: 'Partager un billet ou un reçu par lien', d: 'Donner l’accès à une personne de confiance', kw: 'double controle partager lien partage generer copier whatsapp desactiver verifier',
+  go: 'list', intro: 'Le double contrôle permet à une autre personne de vérifier un billet, ou de mettre à jour le suivi d’un colis, sans pouvoir modifier ses informations.',
+  steps: [
+    { h: 'Choisissez un pseudo (une seule fois)', p: 'C’est votre pseudo, jamais votre e-mail, que la personne verra. Si vous n’en avez pas, il vous est demandé avant le partage.', f: ph(hd()) },
+    { h: 'Touchez « 🔗 Double contrôle »', p: 'Le bouton se trouve sur la carte du colis (<b>Mes colis</b>) ou du billet (<b>Mes billets</b>).', f: ph(bx(row(`<div class="gd-btn o hl">🔗 Double contrôle${PT(true)}</div>`, `<div class="gd-btn w">Demander l’annulation</div>`))) },
+    { h: 'Générez le lien', p: 'Lisez le résumé de ce que la personne pourra faire, puis touchez <b>Générer le lien</b>.', f: ph(bx(tt('🔗 Lien de double contrôle'), tx('Le lien ouvre directement la plateforme sur ce reçu.')), bt('Générer le lien', 'p', true)) },
+    { h: 'Envoyez le lien', p: 'Touchez <b>Copier</b>, ou utilisez <b>WhatsApp</b> / <b>Partager…</b> pour l’envoyer. La liste <b>Personnes ayant ouvert le lien</b> et les <b>Dernières modifications</b> se mettent à jour toutes seules.', f: ph(bx(fi('Lien à envoyer', 'https://…?co=…'), row(`<div class="gd-btn o hl">Copier${PT(true)}</div>`, `<div class="gd-btn o">WhatsApp</div>`))) },
+    { h: 'Désactivez quand vous voulez', p: '<b>Désactiver le lien</b> retire immédiatement l’accès à toutes les personnes qui l’avaient ouvert.', f: ph(bt('Désactiver le lien', 'd', true)) }
+  ], warns: ['Toute personne qui a le lien <b>et</b> un compte SwiftWay Logistics peut l’utiliser : ne l’envoyez qu’à des personnes de confiance.', 'Le partage peut être désactivé par l’administrateur : le bouton disparaît alors.'], see: ['pseudo', 'dc-open'] });
+
+add({ id: 'dc-open', c: 'dc', ic: '📥', t: 'Ouvrir un lien de double contrôle reçu', d: 'Que faire quand quelqu’un vous envoie un lien', kw: 'ouvrir lien recu double controle partage colis billet compte connecter',
+  intro: 'Quelqu’un vous a envoyé un lien SwiftWay Logistics ? Voici comment l’ouvrir.',
+  steps: [
+    { h: 'Ouvrez le lien', p: 'Touchez le lien reçu. Si vous n’êtes pas connecté, l’écran de connexion affiche : <b>« Vous avez reçu un lien de double contrôle »</b>.', f: ph(`<div class="gd-box" style="background:var(--gd-soft)"><div class="gd-x">🔗 Vous avez reçu un lien de double contrôle. Connectez-vous (ou créez un compte) : il s’ouvrira automatiquement.</div></div>`) },
+    { h: 'Connectez-vous ou créez un compte', p: 'Une fois connecté, le lien s’ouvre tout seul. Un <b>billet</b> s’affiche en lecture ; un <b>colis</b> est ajouté à <b>Mes colis</b> avec la mention « Colis partagé par … ».', f: ph(login('l', bt('Se connecter', 'p', true))) }
+  ], see: ['list-shared', 'account'] });
+
+add({ id: 'msg-contact', c: 'msg', ic: '✉️', t: 'Écrire à l’assistance', d: 'Poser une question ou signaler un problème', kw: 'assistance contact message ecrire probleme question aide whatsapp support sujet',
+  go: 'help', intro: 'Un souci, une question ? Votre message arrive directement chez l’administrateur, avec les informations de votre compte.',
+  steps: [
+    { h: 'Ouvrez Messages', p: 'Touchez <b>💬 Messages</b>. Vous trouvez aussi, en bas de la plupart des pages, des boutons <b>WhatsApp</b> et <b>E-mail</b> pour joindre l’assistance directement.', f: ph(tb('help')) },
+    { h: 'Remplissez « Contacter l’assistant »', p: 'Choisissez le <b>Sujet</b> (Problème technique, Paiement / recharge, Colis / expédition, Autre), écrivez un <b>Titre</b> court puis votre <b>message</b> avec le code de suivi, le montant, ce qui s’est passé.', f: ph(bx(tt('Contacter l’assistant'), fi('Sujet', 'Paiement / recharge'), fi('Titre', 'Ma recharge n’est pas créditée', true), fi('Votre message', '…'))) },
+    { h: 'Envoyez', p: 'Touchez <b>Envoyer le message</b>. La réponse de l’assistance arrive dans cette même page ; une pastille rouge sur 💬 la signale.', f: ph(bt('Envoyer le message', 'p', true)) }
+  ], see: ['msg-read'] });
+
+add({ id: 'msg-read', c: 'msg', ic: '📢', t: 'Lire mes messages et les annonces', d: 'Messages privés, annonces, historique', kw: 'lire messages prives annonces historique notifications supprimer journal',
+  go: 'help', intro: 'L’onglet Messages réunit tout ce que l’équipe vous envoie.',
+  steps: [
+    { h: 'Choisissez la rubrique', p: '<b>💬 Messages privés</b> : réponses de l’assistance. <b>📢 Annonces</b> : informations pour tous les utilisateurs. <b>🕘 Historique</b> : ce que vous avez envoyé et reçu.', f: ph(row(`<div class="gd-btn p">💬 Messages privés</div>`, `<div class="gd-btn o">📢 Annonces</div>`), `<div class="gd-btn o">🕘 Historique</div>`) },
+    { h: 'Nettoyez votre journal', p: 'Chaque message lu a un bouton <b>Supprimer</b>, et un bouton permet de vider les éléments déjà traités.', f: ph(bt('Supprimer', 'd', true)) }
+  ] });
+
+add({ id: 'msg-pw', c: 'msg', ic: '🔐', t: 'Changer mon mot de passe', d: 'Remplacer un mot de passe provisoire', kw: 'changer mot de passe nouveau securite provisoire',
+  go: 'help', intro: 'Après une réinitialisation par l’assistance, choisissez votre propre mot de passe.',
+  steps: [
+    { h: 'Saisissez le nouveau mot de passe', p: 'Dans l’encadré <b>Changer mon mot de passe</b>, tapez un mot de passe de <b>6 caractères minimum</b>, puis confirmez-le.', f: ph(bx(tt('Changer mon mot de passe'), fi('', 'Nouveau mot de passe (6 caractères minimum)'), fi('', 'Confirmer le nouveau mot de passe'), bt('Enregistrer le nouveau mot de passe', 'p', true))) }
+  ], see: ['forgot'] });
+
+add({ id: 'faq-credit', c: 'faq', ic: '💸', t: 'Ma recharge n’est pas créditée', d: 'Que vérifier et qui contacter', kw: 'recharge non creditee solde pas mis a jour attente probleme paiement',
+  intro: 'Une recharge est créditée après vérification par un administrateur : ce n’est pas instantané.',
+  steps: [
+    { h: 'Vérifiez le statut', p: 'Dans <b>💳 Portefeuille</b>, cherchez votre demande : <b>En attente</b> (patientez), <b>Approuvée</b> (solde déjà crédité) ou <b>Rejetée</b> (lisez le motif).', f: ph(row(bg('En attente', 'a'), bg('Approuvée', 'v'), bg('Rejetée', 'r'))) },
+    { h: 'Contactez l’assistance si besoin', p: 'Si la demande reste en attente trop longtemps, écrivez via <b>💬 Messages</b> en indiquant le montant et l’ID de la transaction.', f: ph(bt('💬 Contacter par WhatsApp', 's')) }
+  ], see: ['recharge', 'msg-contact'] });
+
+add({ id: 'faq-misc', c: 'faq', ic: '🧩', t: 'Autres questions fréquentes', d: 'Solde insuffisant, code masqué, lien, billet, compte désactivé', kw: 'faq probleme erreur solde insuffisant code masque lien ne marche pas billet compagnie desactive sql mise a jour',
+  intro: 'Les messages que vous pouvez croiser, et ce qu’ils veulent dire.',
+  steps: [
+    { h: '« Solde insuffisant »', p: 'Votre portefeuille ne couvre pas le prix. Le message indique la somme qui manque : <b>rechargez</b> puis recommencez. Les crédits promotionnels ne paient que l’usage indiqué (reçus ou billets).', f: ph(`<div class="gd-ko">✖ Solde insuffisant : il manque 600 FCFA. Rechargez votre portefeuille.</div>`) },
+    { h: 'Le code de suivi est masqué (••••••••)', p: 'L’expédition n’est pas payée. Ouvrez <b>Mes colis</b> et touchez <b>Voir le reçu A5 · prix</b>.', f: ph(bx(tx('Code de suivi : ••••••••'), bg('Non payé', 'a'))) },
+    { h: '« Choisissez deux aéroports différents » ou « ne dessert pas cet itinéraire »', p: 'Le départ et l’arrivée doivent être distincts, et la compagnie choisie doit desservir le trajet : changez de compagnie.', f: ph(fi('Compagnie aérienne', 'Choisissez une autre compagnie', true)) },
+    { h: '« Ce lien n’est plus valide »', p: 'Son propriétaire a désactivé le lien de double contrôle. Demandez-lui d’en générer un nouveau.', f: ph(`<div class="gd-ko">Ce lien n’est plus valide ou a été désactivé par son propriétaire.</div>`) },
+    { h: '« Ce compte est désactivé » ou « Mise à jour SQL manquante »', p: 'Dans les deux cas, contactez l’assistance : seul l’administrateur peut réactiver un compte ou terminer une mise à jour du service.', f: ph(bt('✉️ Contacter par E-mail', 'p')) }
+  ], see: ['msg-contact'] });
+
+/* ---------- Visite de bienvenue (première ouverture) ---------- */
+const TOUR = [
+  { ic: '👋', t: 'Bienvenue sur SwiftWay Logistics', p: 'En une minute, découvrez comment tout fonctionne : colis, billets d’avion, portefeuille et suivi.', f: flow([['💳', 'Je recharge'], ['🧾✈️', 'Je crée'], ['🔎', 'Je suis'], ['🔗', 'Je partage']]) },
+  { ic: '🧭', t: 'Se repérer', p: 'Tout se passe dans la barre du bas. Touchez un onglet pour changer de page.', f: ph(tb('')), ul: ['💳 <b>Portefeuille</b> : solde, recharge, transfert', '➕ <b>Nouveau</b> : créer un reçu ou un billet', '🔎 <b>Suivi</b> · 📦 <b>Mes colis</b> · ✈️ <b>Mes billets</b>', '💬 <b>Messages</b> : l’assistance et les annonces'] },
+  { ic: '💳', t: '1. Rechargez votre portefeuille', p: 'Payez par MoMo ou Orange Money, envoyez la preuve : après vérification, votre solde est crédité. Il sert à payer les reçus et les billets.', f: ph(tb('wallet'), bal('5 000 FCFA'), row(`<div class="gd-btn o">💸 Transférer</div>`, `<div class="gd-btn p hl">➕ Recharger${PT(true)}</div>`)) },
+  { ic: '🧾', t: '2. Créez un reçu ou un billet', p: 'Dans <b>➕ Nouveau</b>, choisissez <b>Créer un reçu</b> (colis) ou <b>Créer un billet d’avion</b>, remplissez le formulaire et validez.', f: ph(tb('new'), bx(row(`<div class="gd-fc" style="flex:none">✈️<br>Billet d’avion</div>`, `<div class="gd-fc" style="flex:none">🧾<br>Reçu</div>`))) },
+  { ic: '🔎', t: '3. Suivez et partagez', p: 'Votre colis avance d’étape en étape. Donnez le lien de suivi à votre destinataire, ou partagez un billet ou un reçu avec le <b>double contrôle</b>.', f: ph(chain(), bt('🔗 Double contrôle', 'o')) },
+  { ic: '📖', t: 'Le guide reste toujours là', p: 'Un doute plus tard ? Touchez <b>📖 Consulter le guide</b> en haut de l’écran : choisissez un thème et suivez les étapes illustrées.', f: ph(hd('guide')), last: true }
+];
+
+/* ---------- Mémorisation par utilisateur ---------- */
+const uidNow = () => { try { return (currentUser && currentUser.id) || ''; } catch (e) { return ''; } };
+const dashOn = () => { const d = $('dash-view'); return !!d && !d.classList.contains('hidden'); };
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+function gState() { try { const m = currentUser && currentUser.user_metadata && currentUser.user_metadata.sw_guide; return m || lsGet('sw_guide_' + uidNow()) || ''; } catch (e) { return ''; } }
+async function sState(v) {
+  lsSet('sw_guide_' + uidNow(), v);
+  try { currentUser.user_metadata = Object.assign({}, currentUser.user_metadata, { sw_guide: v }); } catch (e) {}
+  try { await supabaseClient.auth.updateUser({ data: { sw_guide: v } }); } catch (e) {}
+}
+
+/* ---------- Interface ---------- */
+const S = { v: 'home', cat: null, art: null, q: '', tour: 0, auto: false, stack: [], from: null };
+let ov = null, prevOverflow = '';
+const byId = (id) => A.find((a) => a.id === id);
+const catOf = (id) => CATS.find((c) => c.id === id);
+const inCat = (c) => A.filter((a) => a.c === c);
+const canGo = () => { try { return dashOn() && !!currentUser && !isAdmin; } catch (e) { return false; } };
+
+function goScreen(spec) {
+  close(true);
+  try {
+    const [main, anchor] = String(spec).split('#'); const [tab, mode] = main.split(':');
+    showTab(tab); if (tab === 'new' && mode) setNewMode(mode);
+    if (anchor) setTimeout(() => { const e = $(anchor); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 450);
+  } catch (e) { console.error(e); }
+}
+function matches(q) {
+  const t = norm(q).split(/\s+/).filter(Boolean); if (!t.length) return [];
+  return A.map((a) => {
+    const head = norm(a.t + ' ' + a.d + ' ' + a.kw), body = norm((a.intro || '') + ' ' + a.steps.map((s) => s.h + ' ' + s.p.replace(/<[^>]+>/g, ' ')).join(' '));
+    let sc = 0; for (const w of t) { if (head.includes(w)) sc += 3; else if (body.includes(w)) sc += 1; else return null; }
+    return [a, sc];
+  }).filter(Boolean).sort((x, y) => y[1] - x[1]).map((x) => x[0]);
+}
+const artBtn = (a) => `<button type="button" class="gd-art" data-gd="art:${a.id}"><span>${a.ic}</span><div><b>${a.t}</b><small>${a.d}</small></div><em>›</em></button>`;
+
+function vHome() {
+  return `<div class="gd-hero"><b>📖 Comment pouvons-nous vous aider ?</b><p>Choisissez un thème ou cherchez ce que vous voulez faire. Chaque page explique les étapes, avec des schémas : où cliquer et à quoi ressemblent les boutons.</p></div>
+  <div class="gd-search"><i>🔎</i><input id="gd-q" type="search" placeholder="Ex : recharger, billet, suivre un colis…" value="${S.q.replace(/"/g, '&quot;')}" autocomplete="off"></div>
+  <button type="button" class="gd-cta" data-gd="tour"><span>👋</span><div><b>Visite de bienvenue</b><small>Les grandes lignes en 1 minute</small></div></button>
+  <div id="gd-res"></div><div id="gd-cats"><div class="gd-grid">${CATS.map((c) => `<button type="button" class="gd-cat" data-gd="cat:${c.id}"><span>${c.ic}</span><b>${c.t}</b><small>${c.d}</small></button>`).join('')}</div></div>`;
+}
+function vCat() {
+  const c = catOf(S.cat);
+  return `<p class="gd-cr">${c.ic} ${c.t}</p><p class="gd-intro">${c.d}.</p><div class="gd-list">${inCat(c.id).map(artBtn).join('')}</div>`;
+}
+function vArt() {
+  const a = byId(S.art), c = catOf(a.c), list = inCat(a.c), i = list.indexOf(a), pv = list[i - 1], nx = list[i + 1];
+  const goBtn = a.go && canGo() ? `<button type="button" class="gd-go" data-gd="go:${a.go}">👉 Ouvrir cet écran maintenant</button>` : '';
+  return `<p class="gd-cr">${c.ic} ${c.t}</p><p class="gd-intro">${a.intro || ''}</p>${goBtn}
+  ${a.steps.map((s, k) => `<div class="gd-step"><div class="gd-sh"><span class="gd-n">${k + 1}</span><b>${s.h}</b></div><p class="gd-sp">${s.p}</p>${s.f || ''}</div>`).join('')}
+  ${(a.tips || []).map((t) => `<div class="gd-note tip"><span>💡</span><div>${t}</div></div>`).join('')}${(a.warns || []).map((t) => `<div class="gd-note warn"><span>⚠️</span><div>${t}</div></div>`).join('')}
+  ${a.see && a.see.length ? `<div class="gd-h3">À lire aussi</div><div class="gd-see">${a.see.map((id) => byId(id)).filter(Boolean).map((x) => `<button type="button" class="gd-chip" data-gd="art:${x.id}">${x.ic} ${x.t}</button>`).join('')}</div>` : ''}
+  <div class="gd-nav">${pv ? `<button type="button" data-gd="art:${pv.id}"><small>‹ Précédent</small>${pv.t}</button>` : '<span></span>'}${nx ? `<button type="button" data-gd="art:${nx.id}"><small>Suivant ›</small>${nx.t}</button>` : '<span></span>'}</div>`;
+}
+function vTour() {
+  const s = TOUR[S.tour];
+  return `<div class="gd-dots">${TOUR.map((_, i) => `<i class="${i === S.tour ? 'on' : ''}"></i>`).join('')}</div><div class="gd-slide"><div class="gd-big">${s.ic}</div><h3>${s.t}</h3><p>${s.p}</p>${s.f || ''}${s.ul ? `<ul>${s.ul.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
+}
+function footer() {
+  if (S.v !== 'tour') return '';
+  const last = S.tour === TOUR.length - 1, first = S.tour === 0;
+  if (last) return `<div class="gd-foot"><button type="button" class="gd-b1" data-gd="done-open">Explorer le guide complet</button><div class="r2"><button type="button" class="gd-b2" data-gd="tour-prev">‹ Retour</button><button type="button" class="gd-b2" data-gd="done">J’ai compris</button></div></div>`;
+  return `<div class="gd-foot"><button type="button" class="gd-b1" data-gd="tour-next">${first ? 'Commencer la visite' : 'Suivant'}</button>${S.auto ? `<div class="r2"><button type="button" class="gd-b2" data-gd="later">Plus tard</button><button type="button" class="gd-b2" data-gd="skip">Passer</button></div>` : `<div class="r2"><button type="button" class="gd-b2" data-gd="${first ? 'back' : 'tour-prev'}">‹ ${first ? 'Guide' : 'Retour'}</button><button type="button" class="gd-b2" data-gd="home">Quitter la visite</button></div>`}</div>`;
+}
+function titleOf() {
+  if (S.v === 'cat') { const c = catOf(S.cat); return c.t + '<small>Guide d’utilisation</small>'; }
+  if (S.v === 'art') { const a = byId(S.art); return a.t + '<small>' + catOf(a.c).t + '</small>'; }
+  if (S.v === 'tour') return 'Visite de bienvenue<small>Étape ' + (S.tour + 1) + ' sur ' + TOUR.length + '</small>';
+  return 'Guide d’utilisation<small>SwiftWay Logistics</small>';
+}
+function paint(keepScroll) {
+  if (!ov) return;
+  const body = S.v === 'cat' ? vCat() : S.v === 'art' ? vArt() : S.v === 'tour' ? vTour() : vHome();
+  const old = ov.querySelector('.gd-body'), top = old ? old.scrollTop : 0;
+  ov.innerHTML = `<div class="gd-win" role="dialog" aria-modal="true" aria-label="Guide d’utilisation"><div class="gd-top"><button type="button" class="gd-ib" data-gd="back" aria-label="Retour" ${S.v === 'home' || (S.v === 'tour' && S.auto) ? 'hidden' : ''}>‹</button><h2>${titleOf()}</h2><button type="button" class="gd-ib" data-gd="close" aria-label="Fermer">✕</button></div><div class="gd-body">${body}</div>${footer()}</div>`;
+  const nb = ov.querySelector('.gd-body'); nb.scrollTop = keepScroll ? top : 0;
+  const q = ov.querySelector('#gd-q'); if (q) q.addEventListener('input', () => { S.q = q.value; paintSearch(); }); if (q && S.q) paintSearch();
+}
+function paintSearch() {
+  const res = ov && ov.querySelector('#gd-res'), cats = ov && ov.querySelector('#gd-cats'); if (!res) return;
+  if (!S.q.trim()) { res.innerHTML = ''; cats.hidden = false; return; }
+  const r = matches(S.q); cats.hidden = true;
+  res.innerHTML = r.length ? `<div class="gd-h3">${r.length} résultat${r.length > 1 ? 's' : ''}</div><div class="gd-list">${r.map(artBtn).join('')}</div>` : '<div class="gd-empty">Aucun résultat. Essayez un autre mot, par exemple « recharge », « billet » ou « suivi ».</div>';
+}
+function nav(v, extra) { S.stack.push({ v: S.v, cat: S.cat, art: S.art, tour: S.tour }); Object.assign(S, extra || {}, { v }); paint(); }
+function back() { const p = S.stack.pop(); if (!p) { S.v = 'home'; } else { Object.assign(S, p); } paint(); }
+
+async function click(e) {
+  const b = e.target.closest('[data-gd]'); if (!b) return;
+  const [k, v] = b.dataset.gd.split(/:(.*)/);
+  if (k === 'close') { if (S.v === 'tour' && S.auto) return later(); return close(); }
+  if (k === 'back') return back();
+  if (k === 'home') { S.stack = []; S.v = 'home'; S.auto = false; return paint(); }
+  if (k === 'cat') return nav('cat', { cat: v });
+  if (k === 'art') return nav('art', { art: v });
+  if (k === 'tour') return nav('tour', { tour: 0 });
+  if (k === 'tour-next') { S.tour = Math.min(TOUR.length - 1, S.tour + 1); return paint(); }
+  if (k === 'tour-prev') { S.tour = Math.max(0, S.tour - 1); return paint(); }
+  if (k === 'go') return goScreen(v);
+  if (k === 'skip') { await sState('skip'); return close(); }
+  if (k === 'later') return later();
+  if (k === 'done') { await sState('done'); return close(); }
+  if (k === 'done-open') { sState('done'); S.auto = false; S.stack = []; S.v = 'home'; return paint(); }
+}
+function later() { try { sessionStorage.setItem('sw_guide_later_' + uidNow(), '1'); } catch (e) {} close(); }
+function key(e) { if (e.key === 'Escape' && ov) { if (S.v === 'tour' && S.auto) later(); else close(); } }
+
+function open(opt) {
+  opt = opt || {}; close(true);
+  Object.assign(S, { v: 'home', cat: null, art: null, q: '', tour: 0, auto: !!opt.auto, stack: [] });
+  if (opt.auto) S.v = 'tour';
+  else if (opt.art && byId(opt.art)) { S.art = opt.art; S.v = 'art'; }
+  else if (opt.cat && catOf(opt.cat)) { S.cat = opt.cat; S.v = 'cat'; }
+  ov = document.createElement('div'); ov.id = 'gd-ov'; ov.addEventListener('click', (e) => { if (e.target === ov && !(S.v === 'tour' && S.auto)) close(); else click(e); });
+  document.body.appendChild(ov); prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', key); paint();
+}
+function close(silent) {
+  if (!ov) return; ov.remove(); ov = null; document.body.style.overflow = prevOverflow; document.removeEventListener('keydown', key);
+}
+window.swGuide = { open, close, state: gState };
+
+/* ---------- Ouverture automatique à la première connexion ---------- */
+let autoFor = '';
+function tryAuto() {
+  try {
+    if (!dashOn() || !currentUser || isAdmin) { if (!dashOn()) autoFor = ''; return; }
+    const id = currentUser.id; if (autoFor === id) return; autoFor = id;
+    const st = gState(); if (st === 'done' || st === 'skip') return;
+    try { if (sessionStorage.getItem('sw_guide_later_' + id)) return; } catch (e) {}
+    setTimeout(() => { if (dashOn() && currentUser && currentUser.id === id && !ov) open({ auto: true }); }, 700);
+  } catch (e) { console.error(e); }
+}
+try { new MutationObserver(tryAuto).observe($('dash-view'), { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+setInterval(tryAuto, 2500); tryAuto();
+
+/* ---------- Boutons « Guide » ---------- */
+['guide-btn', 'guide-btn-a'].forEach((id) => { const b = $(id); if (b) b.addEventListener('click', (e) => { e.preventDefault(); open(); }); });
 })();
 </script>
 </body>
