@@ -4641,17 +4641,35 @@ function itinHtml(t) {
   return side(false) + (t.trip === 'rt' && t.rdep ? stay() + side(true) : '');
 }
 /* ---------- ITINÉRAIRE VERTICAL (bannière photo + timeline à 3 colonnes) ---------- */
-const ITPH = { FR: 'Tour_Eiffel_Wikimedia_Commons.jpg', US: 'Statue_of_Liberty_7.jpg', GB: 'Big_Ben_(London).jpg', CM: 'Mont_Cameroun.jpg', NG: 'Zuma_Rock,_Abuja.jpg', EG: 'All_Gizah_Pyramids.jpg', MA: 'Hassan_II_Mosque_Casablanca.jpg', ZA: 'Table_Mountain_Cape_Town.jpg', TZ: 'Mount_Kilimanjaro_2.jpg', KE: 'Mount_Kilimanjaro_Amboseli.jpg', ET: 'Lalibela_Church.jpg', IT: 'Colosseo_2020.jpg', ES: 'Sagrada_Familia_01.jpg', DE: 'Brandenburger_Tor_abends.jpg', BE: 'Brussels_Grand_Place.jpg', NL: 'Amsterdam_canals.jpg', CH: 'Matterhorn_from_Domhütte_-_2.jpg', PT: 'Belem_Tower_in_Lisbon.jpg', GR: 'Parthenon_(Athens).jpg', TR: 'Hagia_Sophia_Mars_2013.jpg', RU: "Saint_Basil's_Cathedral_in_Moscow.jpg", CN: 'Great_Wall_of_China.jpg', JP: 'Mount_Fuji_from_Hakone.jpg', IN: 'Taj_Mahal_in_March_2004.jpg', AE: 'Burj_Khalifa.jpg', SA: 'Kaaba_Mecca.jpg', BR: 'Cristo_Redentor_-_Rio_de_Janeiro,_Brasil.jpg', CA: 'Toronto_skyline.jpg', MX: 'Chichen_Itza_3.jpg', AU: 'Sydney_Opera_House_-_Dec_2008.jpg', AR: 'Perito_Moreno_Glacier.jpg', PE: 'Machu_Picchu,_Peru.jpg', TH: 'Wat_Arun_Bangkok.jpg', SG: 'Marina_Bay_Sands.jpg', KR: 'Gyeongbokgung_Palace.jpg' };
+const ITWP = { AE: 'Burj_Khalifa', AO: 'Fortress_of_São_Miguel', AR: 'Perito_Moreno_Glacier', AT: 'Schönbrunn_Palace', AU: 'Sydney_Opera_House', BE: 'Grand-Place', BF: 'Great_Mosque_of_Bobo-Dioulasso', BH: 'Bahrain_World_Trade_Center', BJ: 'Royal_Palaces_of_Abomey', BR: 'Christ_the_Redeemer_(statue)', CA: 'CN_Tower', CD: 'Virunga_National_Park', CF: 'Dzanga-Sangha_Special_Reserve', CG: 'Basilique_Sainte-Anne-du-Congo', CH: 'Matterhorn', CI: 'Basilica_of_Our_Lady_of_Peace_of_Yamoussoukro', CL: 'Moai', CM: 'Mount_Cameroon', CN: 'Great_Wall_of_China', CO: 'Cartagena,_Colombia', DE: 'Brandenburg_Gate', DK: 'Nyhavn', DZ: 'Casbah_of_Algiers', EG: 'Great_Pyramid_of_Giza', ES: 'Sagrada_Família', ET: 'Rock-Hewn_Churches,_Lalibela', FI: 'Helsinki_Cathedral', FR: 'Eiffel_Tower', GA: 'Loango_National_Park', GB: 'Big_Ben', GH: 'Black_Star_Square', GM: 'Kunta_Kinteh_Island', GN: 'Îles_de_Los', GR: 'Parthenon', HK: 'Victoria_Harbour', ID: 'Borobudur', IE: 'Cliffs_of_Moher', IL: 'Old_City_(Jerusalem)', IN: 'Taj_Mahal', IQ: 'Ziggurat_of_Ur', IR: 'Naqsh-e_Jahan_Square', IT: 'Colosseum', JO: 'Petra', JP: 'Mount_Fuji', KE: 'Maasai_Mara', KR: 'Gyeongbokgung', KW: 'Kuwait_Towers', LB: 'Baalbek', LK: 'Sigiriya', LR: 'Sapo_National_Park', MA: 'Hassan_II_Mosque', MG: 'Avenue_of_the_Baobabs', ML: 'Great_Mosque_of_Djenné', MR: 'Richat_Structure', MU: 'Le_Morne_Brabant', MX: 'Chichen_Itza', MY: 'Petronas_Towers', MZ: 'Island_of_Mozambique', NA: 'Sossusvlei', NE: 'Agadez', NG: 'Zuma_Rock', NL: 'Kinderdijk', NO: 'Geirangerfjord', NZ: 'Milford_Sound', OM: 'Sultan_Qaboos_Grand_Mosque', PA: 'Panama_Canal', PE: 'Machu_Picchu', PH: 'Chocolate_Hills', PK: 'Badshahi_Mosque', PL: 'Wawel_Castle', PT: 'Belém_Tower', QA: 'Museum_of_Islamic_Art,_Doha', RU: "Saint_Basil's_Cathedral", RW: 'Volcanoes_National_Park_(Rwanda)', SA: 'Masjid_al-Haram', SE: 'Stockholm_Palace', SG: 'Marina_Bay_Sands', SL: 'Bunce_Island', SN: 'African_Renaissance_Monument', TD: 'Ennedi_Plateau', TG: 'Koutammakou', TH: 'Wat_Arun', TN: 'Amphitheatre_of_El_Jem', TR: 'Hagia_Sophia', TW: 'Taipei_101', TZ: 'Mount_Kilimanjaro', UG: 'Bwindi_Impenetrable_National_Park', US: 'Statue_of_Liberty', ZA: 'Table_Mountain', ZM: 'Victoria_Falls', ZW: 'Victoria_Falls' };   // pays (ISO) → article Wikipédia du site emblématique ; la photo est lue automatiquement dans l'article
 const ITIATA = { CDG: 'FR', ORY: 'FR', LHR: 'GB', LGW: 'GB', JFK: 'US', EWR: 'US', LGA: 'US', FCO: 'IT', BCN: 'ES', DXB: 'AE' };   // code IATA → pays dont on affiche la photo phare
 const ITGRAD = { AF: ['#14532d', '#16a34a'], EU: ['#1e3a8a', '#3b82f6'], NA: ['#7c2d12', '#f59e0b'], SA: ['#064e3b', '#10b981'], AS: ['#7f1d1d', '#ef4444'], ME: ['#78350f', '#d97706'] };
-const itPhoto = (code) => { const A = APM[code] || {}, f = ITPH[ITIATA[code]] || ITPH[A.k]; return f ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29') + '?width=1000' : ''; };
+const IT_IMG = {};
+const itBig = u => String(u).replace(/\/(\d+)px-/, '/1000px-');
+async function itWp(host, title) {
+  const r = await fetch('https://' + host + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title).replace(/'/g, '%27'), { headers: { Accept: 'application/json' } });
+  if (!r.ok) throw 0; const j = await r.json(), u = j.thumbnail && j.thumbnail.source; if (!u) throw 0; return u;
+}
+/* Photo phare du pays de destination : site emblématique (ITWP) → à défaut, photo de l'article du pays → à défaut, dégradé. Résultat mis en cache. */
+async function itPhoto(code) {
+  const A = APM[code] || {}, k = ITIATA[code] || A.k; if (!k) return '';
+  if (IT_IMG[k] !== undefined) return IT_IMG[k];
+  let c = ''; try { c = sessionStorage.getItem('sw_itph_' + k) || ''; } catch (e) {}
+  if (!c && ITWP[k]) { try { c = await itWp('en', ITWP[k]); } catch (e) {} }
+  if (!c) { try { c = await itWp('fr', ctryName(k)); } catch (e) {} }
+  if (c) { try { sessionStorage.setItem('sw_itph_' + k, c); } catch (e) {} }
+  return IT_IMG[k] = c;
+}
+function itLoad(ban, code) {
+  itPhoto(code).then(u => { if (!u || !ban.isConnected) return; const im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = () => { if (im.src !== u) im.src = u; else im.remove(); }; im.onload = () => ban.insertBefore(im, ban.firstChild); im.src = itBig(u); }).catch(() => {});
+}
 const itAcft = (km, seed) => { const s = km < 2000 ? ['A320', 'B738', 'E190', 'A319', 'A321'] : km < 5000 ? ['A321', 'B738', 'A330', 'B767', 'A320'] : ['A350', 'B787', 'A330', 'B777', 'A359']; return s[hs(seed) % s.length]; };
 const itFlight = (fl, i) => { const m = /^([A-Z0-9]{2})\s*(\d+)/i.exec(String(fl || '')); return !m ? String(fl || '—') : (i ? m[1].toUpperCase() + ' ' + (+m[2] + 2 * i) : String(fl)); };
 function itinVert(t) {
   if (!t.dep) return '<p style="padding:16px;font-size:13px;color:#64748b">Choisissez la date et l’heure de départ pour voir l’itinéraire.</p>';
   const GR = '#16a34a', I = tInfo(t), L = ALM[t.ac] || { c: t.ac, n: t.an || t.ac }, carrier = L.n || t.an || t.ac || '';
   const city = c => APM[c] ? APM[c].c : c, ctry = c => APM[c] ? ctryName(APM[c].k) : '';
-  const dest = t.to, A = APM[dest] || {}, ph = itPhoto(dest), gr = ITGRAD[A.g] || ['#0a3a9a', '#2a7bff'];
+  const dest = t.to, A = APM[dest] || {}, gr = ITGRAD[A.g] || ['#0a3a9a', '#2a7bff'];
   const clsOf = (back, i) => (CLS[(Array.isArray(t.legcls) && t.legcls[(back ? 100 : 0) + i]) || (back && t.rcls) || t.cls] || CLS.eco)[0];
   const axis = (dot, above, below, mid) => `<div class="itv-ax">${above ? `<i class="itv-l ${above}" style="top:0;height:12px"></i>` : ''}${below ? `<i class="itv-l ${below}" style="top:19px;bottom:0"></i>` : ''}${mid ? `<i class="itv-l ${mid}" style="top:0;bottom:0"></i><i class="itv-sq"></i>` : ''}${dot ? '<i class="itv-dot"></i>' : ''}</div>`;
   const row = (left, ax, right, cls) => `<div class="itv-r ${cls || ''}"><div class="itv-t">${left}</div>${ax}<div class="itv-d">${right}</div></div>`;
@@ -4679,7 +4697,7 @@ function itinVert(t) {
   const stay = () => { if (!(t.date && t.rdate)) return ''; const n = Math.round((new Date(t.rdate + 'T00:00:00') - new Date(t.date + 'T00:00:00')) / 864e5); return n > 0 ? `<div style="text-align:center;margin:4px 0 10px"><span class="itv-pill">🏨 Séjour à ${esc(city(t.to))} · ${n} nuit${n > 1 ? 's' : ''}</span></div>` : ''; };
   const Po = plan(t, false), Pr = t.trip === 'rt' && t.rdep ? plan(t, true) : null;
   const sum = `<div class="itv-sum"><div><span>${Pr ? 'Aller' : 'Aller simple'}</span><b>⏱ ${dur2(Po.total)}</b>${Po.seq.length > 2 ? `<small>${Po.seq.length - 2} escale${Po.seq.length > 3 ? 's' : ''}</small>` : '<small>Direct</small>'}</div>${Pr ? `<div><span>Retour</span><b>⏱ ${dur2(Pr.total)}</b>${Pr.seq.length > 2 ? `<small>${Pr.seq.length - 2} escale${Pr.seq.length > 3 ? 's' : ''}</small>` : '<small>Direct</small>'}</div>` : ''}</div>`;
-  const ban = `<div class="itv-ban" style="background:linear-gradient(135deg,${gr[0]},${gr[1]})">${ph ? `<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="itv-veil"></div><h2>Votre voyage à ${esc(city(dest))}${ctry(dest) ? ', ' + esc(ctry(dest)) : ''}</h2><button type="button" class="itx itv-x" aria-label="Fermer">✕</button></div>`;
+  const ban = `<div class="itv-ban" style="background:linear-gradient(135deg,${gr[0]},${gr[1]})"><div class="itv-veil"></div><h2>Votre voyage à ${esc(city(dest))}${ctry(dest) ? ', ' + esc(ctry(dest)) : ''}</h2><button type="button" class="itx itv-x" aria-label="Fermer">✕</button></div>`;
   const bag = `<div class="itv-bag">🧳 Bagages : ${esc(I.bag)} ${/valises/.test(I.bag) ? 'incluses' : 'incluse'}${t.ins ? ' · Assurance voyage incluse' : ''}</div>`;
   return `<div class="itv">${ban}${sum}<div class="itv-body">${side(false)}${Pr ? stay() + side(true) : ''}</div>${bag}<div class="itv-foot"><button type="button" class="itx itv-ok">Fermer</button><button type="button" class="itv-pr">Imprimer / PDF</button></div></div>`;
 }
@@ -4713,7 +4731,7 @@ function showItin(t) {
   const old = document.getElementById('itv-ov'); if (old) old.remove();
   const ov = document.createElement('div'); ov.id = 'itv-ov'; ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:#111c;overflow:auto;padding:12px 8px 40px';
   ov.innerHTML = `<div style="max-width:520px;margin:0 auto">${itinVert(t)}</div>`;
-  document.body.appendChild(ov); document.body.classList.add('itv-on');
+  document.body.appendChild(ov); document.body.classList.add('itv-on'); { const bn = ov.querySelector('.itv-ban'); if (bn) itLoad(bn, t.to); }
   const shut = () => { ov.remove(); document.body.classList.remove('itv-on'); };
   ov.querySelectorAll('.itx').forEach(b => b.onclick = shut); ov.onclick = e => { if (e.target === ov) shut(); };
   const pr = ov.querySelector('.itv-pr');
